@@ -13,8 +13,7 @@
   "website": "https://www.powerdns.com/recursor",
   "repository": "https://github.com/PowerDNS/pdns",
   "architectures": [
-    "amd64",
-    "arm64"
+    "amd64"
   ],
   "platforms": [
     "pve"
@@ -50,6 +49,10 @@
   "notes": [
     {
       "text": "Only clients from the allowed ranges get answers. 'auto' allows the container's own subnet(s); edit incoming.allow_from in /etc/powerdns/recursor.yml and restart pdns-recursor to change it.",
+      "type": "info"
+    },
+    {
+      "text": "Choose Debian 13 or Ubuntu 26.04 LTS at creation (or set var_os=ubuntu). On Ubuntu the systemd-resolved stub listener is turned off so the resolver can use port 53.",
       "type": "info"
     }
   ]

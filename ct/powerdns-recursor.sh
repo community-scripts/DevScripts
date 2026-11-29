@@ -13,10 +13,19 @@ var_tags="${var_tags:-dns;resolver}"
 var_cpu="${var_cpu:-1}"
 var_ram="${var_ram:-512}"
 var_disk="${var_disk:-2}"
+if [[ -z "${var_os:-}" ]] && command -v pveversion >/dev/null 2>&1; then
+  var_os=$(msg_menu "Choose the container OS" \
+    "debian" "Debian 13" \
+    "ubuntu" "Ubuntu 26.04 LTS")
+fi
 var_os="${var_os:-debian}"
-var_version="${var_version:-13}"
+if [[ "$var_os" == "ubuntu" ]]; then
+  var_version="${var_version:-26.04}"
+else
+  var_version="${var_version:-13}"
+fi
 var_unprivileged="${var_unprivileged:-1}"
-var_arm64="${var_arm64:-yes}"
+#var_arm64="${var_arm64:-no}" # unset = ask the user; set yes/no only when verified
 if [[ -z "${var_allow_from:-}" ]] && command -v pveversion >/dev/null 2>&1; then
   var_allow_from=$(msg_menu "Which clients may query the resolver" \
     "auto" "Auto-detect the container's subnet(s)" \

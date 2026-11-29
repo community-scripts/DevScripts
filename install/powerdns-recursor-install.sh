@@ -16,8 +16,8 @@ update_os
 setup_deb822_repo \
   "pdns" \
   "https://repo.powerdns.com/FD380FBB-pub.asc" \
-  "http://repo.powerdns.com/debian" \
-  "trixie-rec-54"
+  "http://repo.powerdns.com/$(get_os_info id)" \
+  "$(get_os_info codename)-rec-54"
 
 cat <<EOF >/etc/apt/preferences.d/rec-54
 Package: pdns-*
@@ -56,6 +56,20 @@ for range in $var_allow_from; do
     exit 1
   fi
 done
+
+if systemctl is-active -q systemd-resolved; then
+  msg_info "Disabling systemd-resolved Stub Listener"
+  mkdir -p /etc/systemd/resolved.conf.d
+  cat <<EOF >/etc/systemd/resolved.conf.d/pdns-recursor.conf
+[Resolve]
+DNSStubListener=no
+EOF
+  if [[ "$(readlink /etc/resolv.conf)" == *stub-resolv.conf ]]; then
+    ln -sf /run/systemd/resolve/resolv.conf /etc/resolv.conf
+  fi
+  systemctl restart systemd-resolved
+  msg_ok "Disabled systemd-resolved Stub Listener"
+fi
 
 msg_info "Configuring PowerDNS Recursor"
 mkdir -p /etc/powerdns/recursor.d
