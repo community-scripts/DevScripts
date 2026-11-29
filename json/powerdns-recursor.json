@@ -1,0 +1,56 @@
+{
+  "name": "PowerDNS Recursor",
+  "slug": "powerdns-recursor",
+  "categories": [
+    5
+  ],
+  "date_created": "2026-11-29",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": null,
+  "documentation": "https://doc.powerdns.com/recursor/",
+  "website": "https://www.powerdns.com/recursor",
+  "repository": "https://github.com/PowerDNS/pdns",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "platforms": [
+    "pve"
+  ],
+  "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/powerdns.webp",
+  "description": "PowerDNS Recursor is a high-performance, DNSSEC-validating recursive DNS resolver. It resolves queries for your network straight from the root servers, with caching, RPZ filtering and Lua scripting.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/powerdns-recursor.sh",
+      "config_path": "/etc/powerdns/recursor.yml",
+      "resources": {
+        "cpu": 1,
+        "ram": 512,
+        "hdd": 2,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "app_vars": [
+    {
+      "name": "var_allow_from",
+      "label": "Allowed client IP ranges (auto, custom, or a space separated list)",
+      "type": "text",
+      "default": "auto"
+    }
+  ],
+  "notes": [
+    {
+      "text": "Only clients from the allowed ranges get answers. 'auto' allows the container's own subnet(s); edit incoming.allow_from in /etc/powerdns/recursor.yml and restart pdns-recursor to change it.",
+      "type": "info"
+    }
+  ]
+}

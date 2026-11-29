@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+_CS_DEFAULT_URL="https://raw.githubusercontent.com/community-scripts/DevScripts/main"
+_cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../core}/core/build.func"
+source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/community-scripts/core/main}/core/build.func")
+
+# Copyright (c) 2021-2026 community-scripts ORG
+# Author: Jan Wiebe Klijnsma (jwklijnsma)
+# License: MIT | https://github.com/community-scripts/DevScripts/raw/main/LICENSE
+# Source: https://www.powerdns.com/recursor
+
+APP="PowerDNS-Recursor"
+var_tags="${var_tags:-dns;resolver}"
+var_cpu="${var_cpu:-1}"
+var_ram="${var_ram:-512}"
+var_disk="${var_disk:-2}"
+var_os="${var_os:-debian}"
+var_version="${var_version:-13}"
+var_unprivileged="${var_unprivileged:-1}"
+var_arm64="${var_arm64:-yes}"
+if [[ -z "${var_allow_from:-}" ]] && command -v pveversion >/dev/null 2>&1; then
+  var_allow_from=$(msg_menu "Which clients may query the resolver" \
+    "auto" "Auto-detect the container's subnet(s)" \
+    "custom" "Enter the allowed IP ranges yourself")
+fi
+export var_allow_from="${var_allow_from:-auto}"
+
+header_info "$APP"
+variables
+color
+catch_errors
+
+function update_script() {
+  header_info
+  check_container_storage
+  check_container_resources
+
+  if [[ ! -f /etc/powerdns/recursor.yml ]]; then
+    msg_error "No ${APP} Installation Found!"
+    exit
+  fi
+
+  apt_update_safe
+  if ! apt list --upgradable 2>/dev/null | grep -q '^pdns-recursor/'; then
+    msg_ok "PowerDNS Recursor is already up to date"
+    exit
+  fi
+
+  msg_info "Updating PowerDNS Recursor"
+  upgrade_packages_with_retry pdns-recursor
+  systemctl restart pdns-recursor
+  msg_ok "Updated PowerDNS Recursor"
+  msg_ok "Updated successfully!"
+  exit
+}
+
+start
+build_container
+description
+
+msg_ok "Completed Successfully!\n"
+echo -e "${CREATING}${GN}${APP} setup has been successfully initialized!${CL}"
+echo -e "${INFO}${YW}Point your clients' DNS at port 53; allowed ranges are in /etc/powerdns/recursor.yml:${CL}"
+echo -e "${GATEWAY}${BGN}${IP}:53${CL}"
