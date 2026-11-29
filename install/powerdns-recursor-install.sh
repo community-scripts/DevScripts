@@ -13,22 +13,6 @@ setting_up_container
 network_check
 update_os
 
-setup_deb822_repo \
-  "pdns" \
-  "https://repo.powerdns.com/FD380FBB-pub.asc" \
-  "http://repo.powerdns.com/$(get_os_info id)" \
-  "$(get_os_info codename)-rec-54"
-
-cat <<EOF >/etc/apt/preferences.d/rec-54
-Package: pdns-*
-Pin: origin repo.powerdns.com
-Pin-Priority: 600
-EOF
-
-msg_info "Installing PowerDNS Recursor"
-$STD apt install -y pdns-recursor
-msg_ok "Installed PowerDNS Recursor"
-
 var_allow_from="${var_allow_from:-auto}"
 if [[ "$var_allow_from" == "custom" ]]; then
   read -rp "${TAB3}Allowed IP ranges, space or comma separated (e.g. 10.0.0.0/8 192.168.1.0/24): " var_allow_from
@@ -57,23 +41,40 @@ for range in $var_allow_from; do
   fi
 done
 
-if systemctl is-active -q systemd-resolved; then
-  msg_info "Disabling systemd-resolved Stub Listener"
-  mkdir -p /etc/systemd/resolved.conf.d
-  cat <<EOF >/etc/systemd/resolved.conf.d/pdns-recursor.conf
+setup_deb_based() {
+  setup_deb822_repo \
+    "pdns" \
+    "https://repo.powerdns.com/FD380FBB-pub.asc" \
+    "http://repo.powerdns.com/$(get_os_info id)" \
+    "$(get_os_info codename)-rec-54"
+
+  cat <<EOF >/etc/apt/preferences.d/rec-54
+Package: pdns-*
+Pin: origin repo.powerdns.com
+Pin-Priority: 600
+EOF
+
+  msg_info "Installing PowerDNS Recursor"
+  $STD apt install -y pdns-recursor
+  msg_ok "Installed PowerDNS Recursor"
+
+  if systemctl is-active -q systemd-resolved; then
+    msg_info "Disabling systemd-resolved Stub Listener"
+    mkdir -p /etc/systemd/resolved.conf.d
+    cat <<EOF >/etc/systemd/resolved.conf.d/pdns-recursor.conf
 [Resolve]
 DNSStubListener=no
 EOF
-  if [[ "$(readlink /etc/resolv.conf)" == *stub-resolv.conf ]]; then
-    ln -sf /run/systemd/resolve/resolv.conf /etc/resolv.conf
+    if [[ "$(readlink /etc/resolv.conf)" == *stub-resolv.conf ]]; then
+      ln -sf /run/systemd/resolve/resolv.conf /etc/resolv.conf
+    fi
+    systemctl restart systemd-resolved
+    msg_ok "Disabled systemd-resolved Stub Listener"
   fi
-  systemctl restart systemd-resolved
-  msg_ok "Disabled systemd-resolved Stub Listener"
-fi
 
-msg_info "Configuring PowerDNS Recursor"
-mkdir -p /etc/powerdns/recursor.d
-cat <<EOF >/etc/powerdns/recursor.yml
+  msg_info "Configuring PowerDNS Recursor"
+  mkdir -p /etc/powerdns/recursor.d
+  cat <<EOF >/etc/powerdns/recursor.yml
 incoming:
   listen:
     - 0.0.0.0
@@ -87,9 +88,41 @@ dnssec:
 recursor:
   include_dir: /etc/powerdns/recursor.d
 EOF
-systemctl enable -q pdns-recursor
-systemctl restart pdns-recursor
-msg_ok "Configured PowerDNS Recursor"
+  systemctl enable -q pdns-recursor
+  systemctl restart pdns-recursor
+  msg_ok "Configured PowerDNS Recursor"
+}
+
+setup_alpine() {
+  msg_info "Installing PowerDNS Recursor"
+  $STD apk add --no-cache pdns-recursor pdns-recursor-openrc
+  msg_ok "Installed PowerDNS Recursor"
+
+  msg_info "Configuring PowerDNS Recursor"
+  mkdir -p /etc/pdns/recursor.d
+  cat <<EOF >/etc/pdns/recursor.yml
+incoming:
+  listen:
+    - 0.0.0.0
+$([[ "$(cat /proc/sys/net/ipv6/conf/lo/disable_ipv6 2>/dev/null)" == "0" ]] && echo "    - '::'")
+  allow_from:
+    - 127.0.0.0/8
+    - '::1/128'
+$(printf "    - '%s'\n" $var_allow_from)
+dnssec:
+  validation: process
+recursor:
+  daemon: true
+  setgid: recursor
+  setuid: recursor
+  include_dir: /etc/pdns/recursor.d
+EOF
+  $STD rc-update add pdns-recursor default
+  $STD rc-service pdns-recursor start
+  msg_ok "Configured PowerDNS Recursor"
+}
+
+run_os_setup
 
 motd_ssh
 customize

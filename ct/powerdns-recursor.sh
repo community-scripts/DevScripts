@@ -11,17 +11,25 @@ source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_
 APP="PowerDNS-Recursor"
 var_tags="${var_tags:-dns;resolver}"
 var_cpu="${var_cpu:-1}"
-var_ram="${var_ram:-512}"
-var_disk="${var_disk:-2}"
 if [[ -z "${var_os:-}" ]] && command -v pveversion >/dev/null 2>&1; then
   var_os=$(msg_menu "Choose the container OS" \
     "debian" "Debian 13" \
-    "ubuntu" "Ubuntu 26.04 LTS")
+    "ubuntu" "Ubuntu 26.04 LTS" \
+    "alpine" "Alpine (smaller footprint)")
 fi
 var_os="${var_os:-debian}"
-if [[ "$var_os" == "ubuntu" ]]; then
+
+if [[ "$var_os" == "alpine" ]]; then
+  var_ram="${var_ram:-256}"
+  var_disk="${var_disk:-1}"
+  var_version="${var_version:-3.24}"
+elif [[ "$var_os" == "ubuntu" ]]; then
+  var_ram="${var_ram:-512}"
+  var_disk="${var_disk:-2}"
   var_version="${var_version:-26.04}"
 else
+  var_ram="${var_ram:-512}"
+  var_disk="${var_disk:-2}"
   var_version="${var_version:-13}"
 fi
 var_unprivileged="${var_unprivileged:-1}"
@@ -38,16 +46,7 @@ variables
 color
 catch_errors
 
-function update_script() {
-  header_info
-  check_container_storage
-  check_container_resources
-
-  if [[ ! -f /etc/powerdns/recursor.yml ]]; then
-    msg_error "No ${APP} Installation Found!"
-    exit
-  fi
-
+update_deb_based() {
   apt_update_safe
   if ! apt list --upgradable 2>/dev/null | grep -q '^pdns-recursor/'; then
     msg_ok "PowerDNS Recursor is already up to date"
@@ -58,6 +57,26 @@ function update_script() {
   upgrade_packages_with_retry pdns-recursor
   systemctl restart pdns-recursor
   msg_ok "Updated PowerDNS Recursor"
+}
+
+update_alpine() {
+  msg_info "Updating PowerDNS Recursor"
+  $STD apk -U upgrade pdns-recursor
+  $STD rc-service pdns-recursor restart
+  msg_ok "Updated PowerDNS Recursor"
+}
+
+function update_script() {
+  header_info
+  check_container_storage
+  check_container_resources
+
+  if [[ ! -f /etc/powerdns/recursor.yml && ! -f /etc/pdns/recursor.yml ]]; then
+    msg_error "No PowerDNS Recursor Installation Found!"
+    exit
+  fi
+
+  run_os_update
   msg_ok "Updated successfully!"
   exit
 }
@@ -68,5 +87,5 @@ description
 
 msg_ok "Completed Successfully!\n"
 echo -e "${CREATING}${GN}${APP} setup has been successfully initialized!${CL}"
-echo -e "${INFO}${YW}Point your clients' DNS at port 53; allowed ranges are in /etc/powerdns/recursor.yml:${CL}"
+echo -e "${INFO}${YW}Point your clients' DNS at port 53:${CL}"
 echo -e "${GATEWAY}${BGN}${IP}:53${CL}"

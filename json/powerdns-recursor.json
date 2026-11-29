@@ -32,6 +32,18 @@
         "os": "Debian",
         "version": "13"
       }
+    },
+    {
+      "type": "alpine",
+      "script": "ct/powerdns-recursor.sh",
+      "config_path": "/etc/pdns/recursor.yml",
+      "resources": {
+        "cpu": 1,
+        "ram": 256,
+        "hdd": 1,
+        "os": "Alpine",
+        "version": "3.24"
+      }
     }
   ],
   "default_credentials": {
@@ -48,11 +60,11 @@
   ],
   "notes": [
     {
-      "text": "Only clients from the allowed ranges get answers. 'auto' allows the container's own subnet(s); edit incoming.allow_from in /etc/powerdns/recursor.yml and restart pdns-recursor to change it.",
+      "text": "Only clients from the allowed ranges get answers. 'auto' allows the container's own subnet(s); change incoming.allow_from in recursor.yml (/etc/powerdns, or /etc/pdns on Alpine) then restart it.",
       "type": "info"
     },
     {
-      "text": "Choose Debian 13 or Ubuntu 26.04 LTS at creation (or set var_os=ubuntu). On Ubuntu the systemd-resolved stub listener is turned off so the resolver can use port 53.",
+      "text": "Choose Debian 13, Ubuntu 26.04 LTS or Alpine at creation (or set var_os). On Ubuntu the systemd-resolved stub listener is turned off so the resolver can use port 53.",
       "type": "info"
     }
   ]
