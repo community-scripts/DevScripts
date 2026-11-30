@@ -1,0 +1,65 @@
+{
+  "name": "NomadNet",
+  "slug": "nomadnet",
+  "categories": [18],
+  "date_created": "2026-11-30",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": null,
+  "documentation": "https://github.com/markqvist/NomadNet#readme",
+  "website": "https://unsigned.io/nomadnet/",
+  "repository": "https://github.com/markqvist/NomadNet",
+  "architectures": ["amd64"],
+  "platforms": ["pve"],
+  "logo": "https://raw.githubusercontent.com/markqvist/NomadNet/1.5.1/docs/screenshots/1a.png",
+  "description": "NomadNet provides encrypted messaging and hosts pages and files over Reticulum. Its Micron browser works across networks ranging from Internet links to low-bandwidth radio.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/nomadnet.sh",
+      "config_path": "/opt/nomadnet_data/nomadnet/config",
+      "resources": {
+        "cpu": 1,
+        "ram": 512,
+        "hdd": 4,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "app_vars": [
+    {
+      "name": "var_reticulum_peer_host",
+      "label": "Reticulum TCP peer hostname or IPv4 address",
+      "type": "text",
+      "required": true,
+      "help": "Choose a reachable Reticulum transport peer. No public peer is selected automatically."
+    },
+    {
+      "name": "var_reticulum_peer_port",
+      "label": "Reticulum TCP peer port",
+      "type": "number",
+      "required": true,
+      "help": "Use the TCP port advertised by your chosen Reticulum transport peer (1-65535)."
+    }
+  ],
+  "notes": [
+    {
+      "text": "Requires a reachable Reticulum TCP transport peer. The node announces to that network; hosted pages and files are public to connected peers.",
+      "type": "warning"
+    },
+    {
+      "text": "Use a Reticulum-connected NomadNet client to browse the node. There is no HTTP interface; find its address in journalctl -u nomadnet.",
+      "type": "info"
+    },
+    {
+      "text": "Edit /opt/nomadnet_data/nomadnet/storage/pages/index.mu for the initial page. Restart nomadnet after adding or removing pages or files.",
+      "type": "info"
+    }
+  ]
+}
