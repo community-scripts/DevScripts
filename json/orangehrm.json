@@ -1,0 +1,49 @@
+{
+  "name": "OrangeHRM",
+  "slug": "orangehrm",
+  "categories": [
+    25
+  ],
+  "date_created": "2026-12-01",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 80,
+  "documentation": "https://starterhelp.orangehrm.com/",
+  "website": "https://www.orangehrm.com/",
+  "repository": "https://github.com/orangehrm/orangehrm",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "platforms": [
+    "pve"
+  ],
+  "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/orangehrm.webp",
+  "description": "OrangeHRM is an open source human resource management system covering employee records, leave, time and attendance, recruitment, performance and reporting. Each module can be used on its own or with the others.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/orangehrm.sh",
+      "config_path": "/opt/orangehrm.env",
+      "resources": {
+        "cpu": 2,
+        "ram": 2048,
+        "hdd": 10,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "Finish setup in the web installer at /installer, using the database details in /opt/orangehrm.env.",
+      "type": "info"
+    }
+  ],
+  "app_vars": []
+}
