@@ -17,6 +17,7 @@ var_os="${var_os:-debian}"
 var_version="${var_version:-13}"
 #var_arm64="${var_arm64:-no}" # arm64 releases exist, but haven't tested yet. CI workflow can check it serves, probably worth a manual test to make sure it slices.
 var_unprivileged="${var_unprivileged:-1}"
+var_testurl="${var_testurl:-https://github.com/community-scripts/DevScripts/issues/2776}"
 
 header_info "$APP"
 variables
