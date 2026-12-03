@@ -12,7 +12,7 @@
   "documentation": "https://docs.gns3.com/",
   "website": "https://www.gns3.com/",
   "repository": "https://github.com/GNS3/gns3-server",
-  "architectures": ["amd64"],
+  "architectures": ["amd64", "arm64"],
   "platforms": ["pve"],
   "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/gns3.webp",
   "description": "GNS3 is a network emulator for building, testing and troubleshooting virtual and real network topologies. It runs Cisco IOS (Dynamips), QEMU appliances and VPCS hosts, and is driven from the GNS3 desktop client or its built-in web UI.",
