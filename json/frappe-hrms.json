@@ -1,0 +1,60 @@
+{
+  "name": "Frappe HRMS",
+  "slug": "frappe-hrms",
+  "categories": [
+    25
+  ],
+  "date_created": "2026-12-01",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 80,
+  "documentation": "https://docs.frappe.io/hr/introduction",
+  "website": "https://frappe.io/hr",
+  "repository": "https://github.com/frappe/hrms",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "platforms": [
+    "pve"
+  ],
+  "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/frappe.webp",
+  "description": "Frappe HRMS is an open source HR and payroll system built on the Frappe framework. It covers employee management, onboarding, leave, attendance, recruitment, payroll, taxation and expense claims, with a mobile app.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/frappe-hrms.sh",
+      "config_path": "/opt/frappe-bench/.env",
+      "resources": {
+        "cpu": 4,
+        "ram": 8192,
+        "hdd": 20,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": "Administrator",
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "The site name defaults to site1.local; set var_hrms_site (e.g. the public hostname) before running the script to change it. The site answers on any host, so the container IP works too.",
+      "type": "info"
+    },
+    {
+      "text": "The admin password is in /opt/frappe-bench/.env inside the container.",
+      "type": "info"
+    }
+  ],
+  "app_vars": [
+    {
+      "name": "var_hrms_site",
+      "label": "Site name",
+      "type": "text",
+      "default": ""
+    }
+  ]
+}
