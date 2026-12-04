@@ -43,7 +43,7 @@ function update_script() {
     NODE_VERSION="24" NODE_MODULE="yarn" setup_nodejs
 
     msg_info "Stopping Frappe HRMS"
-    $STD supervisorctl stop all
+    $STD supervisorctl stop frappe-bench-web: frappe-bench-workers:
     msg_ok "Stopped Frappe HRMS"
 
     msg_info "Updating Frappe HRMS"
