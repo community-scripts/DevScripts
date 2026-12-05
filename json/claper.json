@@ -1,0 +1,51 @@
+{
+  "name": "Claper",
+  "slug": "claper",
+  "categories": [
+    12
+  ],
+  "date_created": "2026-12-04",
+  "type": "ct",
+  "platforms": [
+    "pve"
+  ],
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 4000,
+  "documentation": "https://docs.claper.co",
+  "website": "https://claper.co",
+  "repository": "https://github.com/ClaperCo/Claper",
+  "architectures": [
+    "amd64"
+  ],
+  "logo": "https://cdn.jsdelivr.net/gh/ClaperCo/Claper@main/priv/static/images/logo.svg",
+  "description": "Claper is an interactive presentation tool. Attendees join a presentation from their phone with an event code to ask questions, answer polls, quizzes and forms, and react live, while the presenter shows the uploaded slides with the interaction overlay.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/claper.sh",
+      "config_path": "/opt/claper_data/.env",
+      "resources": {
+        "cpu": 2,
+        "ram": 2048,
+        "hdd": 6,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": "admin@claper.co",
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "Log in as admin@claper.co with the CLAPER_ADMIN_PASSWORD from /opt/claper_data/.env.",
+      "type": "info"
+    },
+    {
+      "text": "Anyone who can reach Claper can register an account. Set ENABLE_ACCOUNT_CREATION=false in /opt/claper_data/.env and restart claper to close sign-up.",
+      "type": "warning"
+    }
+  ]
+}
