@@ -24,7 +24,6 @@ msg_ok "Installed Dependencies"
 PG_VERSION="17" setup_postgresql
 PG_DB_NAME="rybbit" PG_DB_USER="rybbit" PG_DB_CREDS_FILE="/dev/null" setup_postgresql_db
 setup_clickhouse
-NODE_VERSION="24" setup_nodejs
 
 msg_info "Configuring ClickHouse and Redis"
 CLICKHOUSE_PASS=$(random_password)
@@ -80,6 +79,7 @@ systemctl restart redis-server
 msg_ok "Configured ClickHouse and Redis"
 
 fetch_and_deploy_gh_release "rybbit" "rybbit-io/rybbit" "tarball"
+NODE_VERSION="24" NODE_MODULE="pnpm@$(jq -r '.packageManager | split("@")[1]' /opt/rybbit/package.json)" setup_nodejs
 
 msg_info "Configuring Rybbit"
 mkdir -p /opt/rybbit_data
@@ -107,24 +107,14 @@ chmod 600 /opt/rybbit_data/.env
 msg_ok "Configured Rybbit"
 
 msg_info "Building Rybbit"
-cd /opt/rybbit/shared
-$STD npm install
-$STD npm run build
-cd /opt/rybbit/server
-PUPPETEER_SKIP_DOWNLOAD=true $STD npm ci --legacy-peer-deps
-rm -rf node_modules/@rybbit/shared
-mkdir -p node_modules/@rybbit/shared
-cp -r /opt/rybbit/shared/package.json /opt/rybbit/shared/dist node_modules/@rybbit/shared/
-$STD npm run build
-cd /opt/rybbit/client
-$STD npm ci --legacy-peer-deps
-rm -rf node_modules/@rybbit/shared
-mkdir -p node_modules/@rybbit/shared
-cp -r /opt/rybbit/shared/package.json /opt/rybbit/shared/dist node_modules/@rybbit/shared/
-NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_BACKEND_URL="" NEXT_PUBLIC_DISABLE_SIGNUP=false $STD npm run build
-cp -r public .next/standalone/
-cp -r .next/static .next/standalone/.next/
-rm -rf node_modules .next/cache ~/.npm
+cd /opt/rybbit
+PUPPETEER_SKIP_DOWNLOAD=true $STD pnpm install --frozen-lockfile
+$STD pnpm run build:server
+NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_BACKEND_URL="" NEXT_PUBLIC_DISABLE_SIGNUP=false $STD pnpm run build:client
+cp -r client/public client/.next/standalone/client/
+cp -r client/.next/static client/.next/standalone/client/.next/
+rm -rf client/.next/cache
+$STD pnpm store prune
 msg_ok "Built Rybbit"
 
 msg_info "Creating Services"
@@ -157,7 +147,7 @@ WorkingDirectory=/opt/rybbit/client/.next/standalone
 Environment=NODE_ENV=production
 Environment=PORT=3002
 Environment=HOSTNAME=127.0.0.1
-ExecStart=/usr/bin/node server.js
+ExecStart=/usr/bin/node client/server.js
 Restart=on-failure
 RestartSec=5
 

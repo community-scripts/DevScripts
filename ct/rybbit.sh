@@ -39,28 +39,21 @@ function update_script() {
     systemctl stop rybbit-client rybbit-server
     msg_ok "Stopped Rybbit"
 
-    NODE_VERSION="24" setup_nodejs
     CLEAN_INSTALL=1 fetch_and_deploy_gh_release "rybbit" "rybbit-io/rybbit" "tarball"
+    NODE_VERSION="24" NODE_MODULE="pnpm@$(jq -r '.packageManager | split("@")[1]' /opt/rybbit/package.json)" setup_nodejs
 
     msg_info "Building Rybbit"
-    cd /opt/rybbit/shared
-    $STD npm install
-    $STD npm run build
-    cd /opt/rybbit/server
-    PUPPETEER_SKIP_DOWNLOAD=true $STD npm ci --legacy-peer-deps
-    rm -rf node_modules/@rybbit/shared
-    mkdir -p node_modules/@rybbit/shared
-    cp -r /opt/rybbit/shared/package.json /opt/rybbit/shared/dist node_modules/@rybbit/shared/
-    $STD npm run build
-    cd /opt/rybbit/client
-    $STD npm ci --legacy-peer-deps
-    rm -rf node_modules/@rybbit/shared
-    mkdir -p node_modules/@rybbit/shared
-    cp -r /opt/rybbit/shared/package.json /opt/rybbit/shared/dist node_modules/@rybbit/shared/
-    NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_BACKEND_URL="" NEXT_PUBLIC_DISABLE_SIGNUP="$(sed -n 's/^DISABLE_SIGNUP=//p' /opt/rybbit_data/.env)" $STD npm run build
-    cp -r public .next/standalone/
-    cp -r .next/static .next/standalone/.next/
-    rm -rf node_modules .next/cache ~/.npm
+    cd /opt/rybbit
+    PUPPETEER_SKIP_DOWNLOAD=true $STD pnpm install --frozen-lockfile
+    $STD pnpm run build:server
+    NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_BACKEND_URL="" NEXT_PUBLIC_DISABLE_SIGNUP="$(sed -n 's/^DISABLE_SIGNUP=//p' /opt/rybbit_data/.env)" $STD pnpm run build:client
+    cp -r client/public client/.next/standalone/client/
+    cp -r client/.next/static client/.next/standalone/client/.next/
+    rm -rf client/.next/cache ~/.npm
+    $STD pnpm store prune
+    # 2.10 builds the client as a pnpm workspace, its standalone server moved to client/
+    sed -i 's|^ExecStart=/usr/bin/node server.js$|ExecStart=/usr/bin/node client/server.js|' /etc/systemd/system/rybbit-client.service
+    systemctl daemon-reload
     msg_ok "Built Rybbit"
 
     msg_info "Starting Rybbit"
