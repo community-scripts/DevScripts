@@ -26,7 +26,7 @@
       "config_path": "/opt/floci_data/.env",
       "resources": {
         "cpu": 2,
-        "ram": 3072,
+        "ram": 4096,
         "hdd": 6,
         "os": "Debian",
         "version": "13"
