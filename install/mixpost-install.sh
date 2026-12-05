@@ -58,8 +58,6 @@ REDIS_PASSWORD=null
 REDIS_PORT=6379
 MIXPOST_DISK=public
 MAIL_MAILER=log
-ADMIN_EMAIL=${var_admin_email}
-ADMIN_PASSWORD=${var_admin_pass}
 EOF
 chmod 600 /opt/mixpost_data/.env
 ln -sf /opt/mixpost_data/.env /opt/mixpost/.env
