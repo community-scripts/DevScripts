@@ -18,6 +18,7 @@ var_version="${var_version:-13}"
 var_unprivileged="${var_unprivileged:-1}"
 var_gpu="${var_gpu:-yes}"
 var_arm64="${var_arm64:-yes}"
+var_testurl="${var_testurl:-https://github.com/community-scripts/DevScripts/issues/2782}"
 
 header_info "$APP"
 variables
