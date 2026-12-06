@@ -15,7 +15,7 @@ var_disk="${var_disk:-5}"
 var_os="${var_os:-debian}"
 var_version="${var_version:-13}"
 var_unprivileged="${var_unprivileged:-1}"
-var_arm64="${var_arm64:-yes}"
+#var_arm64="${var_arm64:-no}" # arm64 has not been tested
 
 header_info "$APP"
 variables
