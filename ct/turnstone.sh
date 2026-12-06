@@ -29,23 +29,31 @@ function update_script() {
 
   if [[ ! -x /root/.local/bin/turnstone-server || ! -x /root/.local/bin/turnstone-console ]]; then
     msg_error "No Turnstone Installation Found!"
-    exit
+    exit 1
   fi
 
   msg_info "Updating Turnstone via uv"
   PYTHON_VERSION="3.13" setup_uv
 
   updated=0
-  for attempt in 1 2; do
-    $STD uv tool install --force --python 3.13 turnstone && { updated=1; break; }
-    msg_warn "Turnstone update attempt $attempt failed, retrying..."
-    sleep 10
+  for attempt in $(seq 1 3); do
+    if $STD uv tool install --force --python 3.13 "turnstone[all]"; then
+      updated=1
+      break
+    fi
+
+    if [[ $attempt -lt 3 ]]; then
+      msg_warn "Turnstone update attempt $attempt failed, retrying..."
+      sleep 10
+    fi
   done
 
-  ((updated)) || $STD uv tool install --force --python 3.13 turnstone
+  if (( ! updated )); then
+    msg_error "Turnstone update failed!"
+    exit 1
+  fi
 
-  uv tool list | awk '/^turnstone / {print $2}' > ~/.turnstone
-
+  uv tool list | awk '$1 == "turnstone" {sub(/^v/, "", $2); print $2}' > ~/.turnstone
   msg_ok "Updated Turnstone"
 
   msg_info "Restarting Turnstone Services"
