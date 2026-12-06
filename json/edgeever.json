@@ -1,0 +1,43 @@
+{
+  "name": "EdgeEver",
+  "slug": "edgeever",
+  "categories": [
+    12
+  ],
+  "date_created": "2026-12-06",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 8787,
+  "documentation": "https://github.com/tianma-if/edgeever/blob/main/docs/deploy-docker.md",
+  "website": "https://edgeever.org",
+  "repository": "https://github.com/tianma-if/edgeever",
+  "architectures": ["amd64", "arm64"],
+  "platforms": ["pve"],
+  "logo": "https://cdn.jsdelivr.net/gh/tianma-if/edgeever@main/assets/brand/edgeever-icon.svg",
+  "description": "EdgeEver is an AI-native note-taking app and Evernote/Obsidian alternative with rich notes, tables, whiteboards, mind maps and posters. It syncs instantly across its web, desktop and mobile apps, and adds a web clipper, importers for Evernote, Obsidian and Notion, and a remote MCP server for AI agents.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/edgeever.sh",
+      "config_path": "/opt/edgeever_data/.env",
+      "resources": {
+        "cpu": 2,
+        "ram": 3072,
+        "hdd": 8,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": "admin",
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "Log in as admin with EDGE_EVER_AUTH_PASSWORD from /opt/edgeever_data/.env. The password only seeds a new database; change it later in the app.",
+      "type": "info"
+    }
+  ]
+}
