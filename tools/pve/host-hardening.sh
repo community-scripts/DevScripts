@@ -171,7 +171,9 @@ guest_run() {
   local kind="${1%%:*}" id="${1#*:}" t="$2" script="$3"
   shift 3
   if [[ "$kind" == "ct" ]]; then
-    timeout "$t" pct exec "$id" -- sh -c "$script" sh "$@" 2>/dev/null
+    # pct exec would hand this shell's environment (proxy, TMPDIR) to the guest
+    timeout "$t" pct exec "$id" -- env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin HOME=/root LANG=C \
+      sh -c "$script" sh "$@" 2>/dev/null
   else
     qm guest exec "$id" --timeout "$t" -- sh -c "$script" sh "$@" 2>/dev/null | perl -MJSON -e '
       local $/; my $d = eval { decode_json(<STDIN>) } || {};
@@ -746,7 +748,7 @@ EOF
 read -r -d '' GUEST_UU_APPLY <<'EOF'
 only=/etc/apt/apt.conf.d/51community-scripts-security-only
 auto=/etc/apt/apt.conf.d/52community-scripts-auto-upgrades
-export DEBIAN_FRONTEND=noninteractive
+export DEBIAN_FRONTEND=noninteractive LC_ALL=C
 if [ "$1" = "undo" ]; then
   rm -f "$only" "$auto"
   if [ "$2" = "purge" ]; then
@@ -757,10 +759,15 @@ if [ "$1" = "undo" ]; then
 fi
 new=no
 if ! command -v unattended-upgrade >/dev/null 2>&1; then
-  apt-get install -y unattended-upgrades >/dev/null 2>&1 || {
+  log="$(apt-get install -y unattended-upgrades 2>&1)" || {
     apt-get update >/dev/null 2>&1
-    apt-get install -y unattended-upgrades >/dev/null 2>&1
-  } || exit 2
+    log="$(apt-get install -y unattended-upgrades 2>&1)"
+  } || {
+    why="$(printf '%s\n' "$log" | sed -n 's/^E: //p' | head -n 1)"
+    [ -n "$why" ] || why="$(printf '%s\n' "$log" | grep . | tail -n 1)"
+    echo "ERR:${why:-apt-get gave no reason}"
+    exit 2
+  }
   new=yes
 fi
 if [ "$(sed -n 's/^ID=//p' /etc/os-release | tr -d '"')" = "debian" ]; then
@@ -779,7 +786,11 @@ APT::Periodic::Update-Package-Lists "1";
 APT::Periodic::Unattended-Upgrade "1";
 CONF
 systemctl enable --now apt-daily.timer apt-daily-upgrade.timer >/dev/null 2>&1
-apt-config dump 2>/dev/null | grep -q '^APT::Periodic::Unattended-Upgrade "1"' || exit 3
+if ! apt-config dump 2>/dev/null | grep -q '^APT::Periodic::Unattended-Upgrade "1"'; then
+  rm -f "$only" "$auto"
+  [ "$new" = yes ] && apt-get purge -y unattended-upgrades >/dev/null 2>&1
+  exit 3
+fi
 echo "NEW:$new"
 EOF
 
@@ -1145,7 +1156,7 @@ undo_guest_ssh() {
 }
 
 fix_guest_uu() {
-  local g items=() choice out done_list=()
+  local g items=() choice out rc why done_list=()
   ask "GUESTS: AUTOMATIC SECURITY UPDATES" "Found: security updates are installed only by hand in $(count "${#GUEST_UU_FIX[@]}" "Debian or Ubuntu guest").\n\nChange: installs the package unattended-upgrades inside the guests you tick next and switches on the daily run. On Debian only the security archive is used, on Ubuntu the distribution's own default (security). Other package sources, such as Docker's or an app's own, are never touched.\n\nGood to know: this covers the operating system of the guest. Apps installed by a script from source or as a release file still need their own update. Nothing reboots by itself.\n\nChoose guests?" || return 0
   for g in "${GUEST_UU_FIX[@]}"; do items+=("$g" "$(guest_name "$g")" ON); done
   choice="$(whiptail --backtitle "$BACKTITLE" --title "GUESTS: AUTOMATIC SECURITY UPDATES" --checklist \
@@ -1155,14 +1166,18 @@ fix_guest_uu() {
     g="${g//\"/}"
     msg_info "Setting up $(guest_name "$g")"
     out="$(guest_run "$g" 600 "$GUEST_UU_APPLY")"
-    case $? in
-    0)
+    rc=$?
+    why="$(sed -n 's/^ERR://p' <<<"$out" | head -n 1 | tr -d '[:cntrl:]\\')"
+    # pct exec itself exits 2 as well, for a container that is gone
+    case "${rc}:${why:+apt}" in
+    0:*)
       state_add "guest-uu|${g}"
       [[ "$out" == *NEW:yes* ]] && state_add "guest-uu-pkg|${g}"
       done_list+=("$(guest_name "$g")")
       ;;
-    2) msg_error "$(guest_name "$g"): could not install unattended-upgrades (no network or broken package sources?)" ;;
-    *) msg_error "$(guest_name "$g"): the daily run did not switch on; nothing was left behind" ;;
+    2:apt) msg_error "$(guest_name "$g"): unattended-upgrades could not be installed. apt says: ${why}" ;;
+    3:*) msg_error "$(guest_name "$g"): the daily run did not switch on; nothing was left behind" ;;
+    *) msg_error "$(guest_name "$g") did not answer (stopped, or busy for more than 10 minutes?)" ;;
     esac
   done
   ((${#done_list[@]} > 0)) && APPLIED+=("Automatic security updates in $(join_list "${done_list[@]}")")
