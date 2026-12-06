@@ -1,0 +1,62 @@
+{
+  "name": "TryPost",
+  "slug": "trypost",
+  "categories": [
+    19
+  ],
+  "date_created": "2026-12-06",
+  "type": "ct",
+  "platforms": ["pve"],
+  "updateable": true,
+  "privileged": false,
+  "architectures": ["amd64", "arm64"],
+  "interface_port": 80,
+  "documentation": "https://github.com/trypostit/trypost",
+  "website": "https://trypost.it/",
+  "repository": "https://github.com/trypostit/trypost",
+  "logo": "https://cdn.jsdelivr.net/gh/trypostit/trypost@main/public/favicon.svg",
+  "description": "TryPost is an open-source social media scheduler. It plans, schedules and publishes posts to Instagram, TikTok, LinkedIn, X, YouTube, Bluesky, Mastodon and more from one calendar, with posting queues, approvals, an ideas board and per-channel insights. A REST API and an MCP server let scripts and AI agents create posts too.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/trypost.sh",
+      "config_path": "/opt/trypost_data/.env",
+      "resources": {
+        "cpu": 2,
+        "ram": 3072,
+        "hdd": 6,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": "admin@example.com",
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "Sign in with TRYPOST_ADMIN_EMAIL and TRYPOST_ADMIN_PASSWORD from /opt/trypost_data/.env inside the container. Further users join by invite only.",
+      "type": "info"
+    },
+    {
+      "text": "Connecting social networks needs a public HTTPS domain and your own OAuth app per network: set APP_URL and the network keys in /opt/trypost_data/.env, then run `php artisan optimize` in /opt/trypost.",
+      "type": "warning"
+    }
+  ],
+  "app_vars": [
+    {
+      "name": "var_admin_email",
+      "label": "Admin Email",
+      "type": "text",
+      "default": "admin@example.com"
+    },
+    {
+      "name": "var_admin_pass",
+      "label": "Admin Password",
+      "type": "password",
+      "secret": true,
+      "help": "Generated when left empty"
+    }
+  ]
+}
