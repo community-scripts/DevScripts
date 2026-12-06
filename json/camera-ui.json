@@ -1,0 +1,47 @@
+{
+  "name": "camera.ui",
+  "slug": "camera-ui",
+  "categories": [
+    15
+  ],
+  "date_created": "2026-12-06",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 3443,
+  "documentation": "https://docs.cameraui.com/",
+  "website": "https://cameraui.com/",
+  "repository": "https://github.com/cameraui/camera.ui",
+  "architectures": ["amd64", "arm64"],
+  "platforms": ["pve"],
+  "logo": "https://cdn.jsdelivr.net/gh/cameraui/camera.ui@master/.github/logo.png",
+  "description": "camera.ui is a local-first camera and NVR platform that brings RTSP, ONVIF and brand-plugin cameras into one system with live view, object, face and sound detection, and continuous or event recording. It connects to HomeKit, Home Assistant and MQTT and has a visual automation editor. Episodes, search, push clips and MP4 export need a paid camera.ui Pro subscription.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/camera-ui.sh",
+      "config_path": "/root/.camera.ui/volume/camera.ui.yaml",
+      "resources": {
+        "cpu": 2,
+        "ram": 2048,
+        "hdd": 20,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": "admin",
+    "password": "admin"
+  },
+  "notes": [
+    {
+      "text": "Open https://<IP>:3443 and accept the self-signed certificate. After the first admin/admin login, the setup wizard makes you set a new password.",
+      "type": "info"
+    },
+    {
+      "text": "The camera.ui server updates itself from the Updates page in the web UI and needs about 2 GB free disk for that. The update script only updates the launcher.",
+      "type": "info"
+    }
+  ]
+}
