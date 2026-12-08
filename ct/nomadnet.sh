@@ -17,10 +17,6 @@ var_version="${var_version:-13}"
 #var_arm64="${var_arm64:-no}" # arm64 has not been tested
 var_unprivileged="${var_unprivileged:-1}"
 
-export var_reticulum_mode="${var_reticulum_mode:-}"
-export var_reticulum_peer_host="${var_reticulum_peer_host:-}"
-export var_reticulum_peer_port="${var_reticulum_peer_port:-}"
-
 header_info "$APP"
 variables
 color
@@ -63,39 +59,6 @@ function update_script() {
 }
 
 start
-
-if [[ -z "${var_reticulum_mode:-}" ]]; then
-  if [[ -n "${var_reticulum_peer_host:-}" || -n "${var_reticulum_peer_port:-}" ]]; then
-    var_reticulum_mode="tcp"
-  else
-    var_reticulum_mode=$(prompt_select "NomadNet connectivity: local (LAN discovery), tcp (one peer), both (LAN and TCP):" 1 60 "local" "tcp" "both")
-  fi
-fi
-case "$var_reticulum_mode" in
-local | tcp | both) ;;
-*)
-  msg_error "NomadNet Reticulum mode must be local, tcp or both."
-  exit 1
-  ;;
-esac
-
-if [[ "$var_reticulum_mode" != "local" ]]; then
-  var_reticulum_peer_host=$(prompt_input_required "NomadNet Reticulum TCP peer hostname or IPv4 address:" "__REQUIRED__" 120 "var_reticulum_peer_host")
-  var_reticulum_peer_port=$(prompt_input_required "NomadNet Reticulum TCP peer port:" "0" 120 "var_reticulum_peer_port")
-  if [[ ${#var_reticulum_peer_host} -gt 253 ]] || [[ ! "$var_reticulum_peer_host" =~ ^([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)*[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?$ ]]; then
-    msg_error "NomadNet requires a valid Reticulum TCP peer hostname or IPv4 address."
-    exit 1
-  fi
-  if [[ "$var_reticulum_peer_host" =~ ^[0-9.]+$ ]] && [[ ! "$var_reticulum_peer_host" =~ ^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])$ ]]; then
-    msg_error "NomadNet requires a valid IPv4 address for a numeric Reticulum TCP peer."
-    exit 1
-  fi
-  if [[ ! "$var_reticulum_peer_port" =~ ^[0-9]{1,5}$ ]] || ((10#$var_reticulum_peer_port < 1 || 10#$var_reticulum_peer_port > 65535)); then
-    msg_error "NomadNet requires a Reticulum TCP peer port from 1 to 65535."
-    exit 1
-  fi
-fi
-
 build_container
 description
 

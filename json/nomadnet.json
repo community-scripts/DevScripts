@@ -32,32 +32,9 @@
     "username": null,
     "password": null
   },
-  "app_vars": [
-    {
-      "name": "var_reticulum_mode",
-      "label": "Reticulum interface mode",
-      "type": "text",
-      "default": "local",
-      "help": "local (default): LAN discovery; tcp: one TCP peer; both: LAN and TCP. Without a mode, existing peer settings select tcp."
-    },
-    {
-      "name": "var_reticulum_peer_host",
-      "label": "Reticulum TCP peer hostname or IPv4 address",
-      "type": "text",
-      "required": false,
-      "help": "Required for tcp and both: choose a reachable Reticulum transport peer. Unused in local mode; no public peer is selected automatically."
-    },
-    {
-      "name": "var_reticulum_peer_port",
-      "label": "Reticulum TCP peer port",
-      "type": "number",
-      "required": false,
-      "help": "Required for tcp and both: use the port advertised by your chosen Reticulum transport peer (1-65535). Unused in local mode."
-    }
-  ],
   "notes": [
     {
-      "text": "Local discovery needs link-local IPv6 and LAN multicast (UDP 29716/42671), not IPv6 Internet. TCP modes need a reachable transport peer; hosted content is public to connected peers.",
+      "text": "AutoInterface uses link-local IPv6 and LAN multicast (UDP 29716/42671). Hosted content is public to connected peers.",
       "type": "warning"
     },
     {
@@ -65,7 +42,7 @@
       "type": "info"
     },
     {
-      "text": "Edit /opt/nomadnet_data/nomadnet/storage/pages/index.mu for the initial page. Restart nomadnet after adding or removing pages or files.",
+      "text": "Add interfaces in /opt/nomadnet_data/reticulum/config. Under /opt/nomadnet_data, edit nomadnet/storage/pages/index.mu for the initial page. Restart NomadNet after changes.",
       "type": "info"
     }
   ]
