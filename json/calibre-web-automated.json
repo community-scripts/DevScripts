@@ -1,0 +1,55 @@
+{
+  "name": "Calibre-Web-Automated",
+  "slug": "calibre-web-automated",
+  "categories": [
+    13
+  ],
+  "date_created": "2026-12-08",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 8083,
+  "documentation": "https://github.com/crocodilestick/Calibre-Web-Automated/wiki",
+  "website": "https://github.com/crocodilestick/Calibre-Web-Automated",
+  "repository": "https://github.com/crocodilestick/Calibre-Web-Automated",
+  "architectures": [
+    "amd64"
+  ],
+  "platforms": [
+    "pve"
+  ],
+  "logo": "https://cdn.jsdelivr.net/gh/crocodilestick/Calibre-Web-Automated@main/README_images/cwa-logo-round-light.svg",
+  "description": "Calibre-Web-Automated is a self-hosted Calibre ebook library combining Calibre-Web with automated book ingestion and format conversion, automatic metadata and cover enforcement, OPDS feeds, and Kobo and KOReader sync.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/calibre-web-automated.sh",
+      "config_path": "/opt/calibre-web-automated_data/cwa.env",
+      "resources": {
+        "cpu": 2,
+        "ram": 2048,
+        "hdd": 10,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": "admin",
+    "password": "admin123"
+  },
+  "notes": [
+    {
+      "text": "Change the default admin/admin123 password immediately after your first login.",
+      "type": "warning"
+    },
+    {
+      "text": "Your Calibre library lives in /opt/calibre-web-automated-library (/calibre-library) and books dropped into /opt/calibre-web-automated-ingest (/cwa-book-ingest) are imported automatically.",
+      "type": "info"
+    },
+    {
+      "text": "Point KOReader sync clients at http://<IP>:8083/kosync (the cwasync plugin zip can be downloaded from the web UI).",
+      "type": "info"
+    }
+  ]
+}
