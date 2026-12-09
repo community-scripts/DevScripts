@@ -10,12 +10,12 @@
   "architectures": ["amd64", "arm64"],
   "updateable": true,
   "privileged": false,
-  "interface_port": 80,
+  "interface_port": 443,
   "documentation": "https://chibisafe.app/docs",
   "website": "https://chibisafe.app/",
   "repository": "https://github.com/chibisafe/chibisafe",
   "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/chibisafe.webp",
-  "description": "Chibisafe is a self-hosted file uploader and sharing service with chunked drag-and-drop uploads, albums, snippets and a built-in URL shortener. It supports user accounts with storage quotas, public or invite-only mode, an admin panel, S3 storage and uploads from ShareX or its API.",
+  "description": "Chibisafe is a self-hosted file library and sharing service with resumable drag-and-drop uploads, folders, tags and a media gallery. It supports user accounts with roles and storage quotas, public or invite-only mode, passkeys and two-factor sign-in, share links for files and folders, S3 storage and uploads from ShareX or its API.",
   "install_methods": [
     {
       "type": "default",
@@ -23,7 +23,7 @@
       "config_path": "/opt/chibisafe_data/.env",
       "resources": {
         "cpu": 2,
-        "ram": 3072,
+        "ram": 2048,
         "hdd": 8,
         "os": "Debian",
         "version": "13"
@@ -36,8 +36,16 @@
   },
   "notes": [
     {
-      "text": "Log in as admin with the ADMIN_PASSWORD from /opt/chibisafe_data/.env inside the container.",
+      "text": "Log in as admin with the INSTANCE_ADMIN_PASSWORD from /opt/chibisafe_data/.env inside the container.",
       "type": "info"
+    },
+    {
+      "text": "Chibisafe only works over HTTPS, so the container serves a self-signed certificate. Behind your own reverse proxy, point it at port 24424 and set PUBLIC_ORIGIN and TRUSTED_ORIGINS in the .env file to its address.",
+      "type": "info"
+    },
+    {
+      "text": "Containers still on Chibisafe 6 are not updated: version 7 takes their data only through upstream's migration.",
+      "type": "warning"
     }
   ],
   "app_vars": [
@@ -46,7 +54,13 @@
       "label": "Admin Password",
       "type": "password",
       "secret": true,
-      "help": "Generated when left empty"
+      "help": "At least 12 characters. Generated when left empty"
+    },
+    {
+      "name": "var_public_origin",
+      "label": "Public HTTPS URL",
+      "type": "text",
+      "help": "Optional, e.g. https://files.example.com. Left empty, the container's own https://<IP> is used"
     }
   ]
 }
