@@ -1,0 +1,65 @@
+{
+  "name": "Omnigent",
+  "slug": "omnigent",
+  "categories": [20],
+  "date_created": "2026-12-11",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 8000,
+  "documentation": "https://omnigent.ai/",
+  "website": "https://omnigent.ai/",
+  "repository": "https://github.com/omnigent-ai/omnigent",
+  "architectures": ["amd64"],
+  "platforms": ["pve"],
+  "logo": "https://cdn.jsdelivr.net/gh/omnigent-ai/omnigent@main/web/public/favicon.svg",
+  "description": "Omnigent is an open-source meta-harness for AI coding agents. It runs Claude Code, Codex and other agents behind one server with policies and sandboxing, and you follow and steer sessions in real time from a browser or phone.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/omnigent.sh",
+      "config_path": "/opt/omnigent_data/.env",
+      "resources": {
+        "cpu": 2,
+        "ram": 4096,
+        "hdd": 10,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": "admin",
+    "password": null
+  },
+  "app_vars": [
+    {
+      "name": "var_omnigent_admin_password",
+      "label": "Admin Password",
+      "type": "password",
+      "secret": true,
+      "help": "Leave empty to generate one. It is stored in /opt/omnigent_data/.env."
+    },
+    {
+      "name": "var_omnigent_runner",
+      "label": "Local Agent Host",
+      "type": "boolean",
+      "default": "yes",
+      "help": "Run agents in this container: installs Node.js, Claude Code and Codex, and connects an Omnigent host to the server."
+    }
+  ],
+  "notes": [
+    {
+      "text": "The admin password is in OMNIGENT_ACCOUNTS_INIT_ADMIN_PASSWORD in /opt/omnigent_data/.env. Changing it in the web UI also signs out the local host: run `omnigent login http://127.0.0.1:8000` again.",
+      "type": "info"
+    },
+    {
+      "text": "Agents need model credentials: run `claude` or `codex` once in the container to sign in, or add an API key such as ANTHROPIC_API_KEY to the omnigent-host service.",
+      "type": "info"
+    },
+    {
+      "text": "Agents run as root inside the container and can execute any command. Do not store secrets in this container that the agents must not see.",
+      "type": "warning"
+    }
+  ]
+}
