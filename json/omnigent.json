@@ -10,8 +10,8 @@
   "documentation": "https://omnigent.ai/",
   "website": "https://omnigent.ai/",
   "repository": "https://github.com/omnigent-ai/omnigent",
-  "architectures": ["amd64"],
-  "platforms": ["pve"],
+  "architectures": ["amd64", "arm64"],
+  "platforms": ["pve", "incus"],
   "logo": "https://cdn.jsdelivr.net/gh/omnigent-ai/omnigent@main/web/public/favicon.svg",
   "description": "Omnigent is an open-source meta-harness for AI coding agents. It runs Claude Code, Codex and other agents behind one server with policies and sandboxing, and you follow and steer sessions in real time from a browser or phone.",
   "install_methods": [

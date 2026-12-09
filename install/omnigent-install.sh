@@ -81,6 +81,7 @@ WorkingDirectory=/root
 Environment=OMNIGENT_LOG_TO_STDERR=1
 Environment=OMNIGENT_DISABLE_TELEMETRY=1
 Environment=DO_NOT_TRACK=1
+Environment=IS_SANDBOX=1
 ExecStart=/opt/omnigent/.venv/bin/omnigent host --server http://127.0.0.1:8000 --non-interactive --no-open
 Restart=on-failure
 RestartPreventExitStatus=78
