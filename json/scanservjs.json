@@ -1,0 +1,56 @@
+{
+  "name": "scanservjs",
+  "slug": "scanservjs",
+  "categories": [
+    12
+  ],
+  "date_created": "2026-12-10",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 8080,
+  "documentation": "https://sbs20.github.io/scanservjs/",
+  "website": "https://sbs20.github.io/scanservjs/",
+  "repository": "https://github.com/sbs20/scanservjs",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "platforms": [
+    "pve"
+  ],
+  "logo": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/scanservjs.webp",
+  "description": "scanservjs is a web-based UI for SANE that lets you share USB or network scanners across your network without drivers on client devices. It supports AirScan/eSCL, multipage PDFs, image cropping and filters, and multi-language OCR via Tesseract.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/scanservjs.sh",
+      "config_path": "/etc/scanservjs/config.local.js",
+      "resources": {
+        "cpu": 1,
+        "ram": 1024,
+        "hdd": 4,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "Authentication is disabled by default. Do not expose port 8080 outside trusted networks without an authenticating reverse proxy.",
+      "type": "warning"
+    },
+    {
+      "text": "Network scanners not found automatically via AirScan/mDNS can be added by IP in /etc/sane.d/airscan.conf or /etc/sane.d/net.conf.",
+      "type": "info"
+    },
+    {
+      "text": "English OCR is included by default. Install additional languages with apt install tesseract-ocr-<lang> (e.g. tesseract-ocr-deu).",
+      "type": "info"
+    }
+  ]
+}
