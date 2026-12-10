@@ -1,0 +1,65 @@
+{
+  "name": "Fluxer",
+  "slug": "fluxer",
+  "categories": [
+    22
+  ],
+  "date_created": "2026-12-10",
+  "type": "ct",
+  "platforms": [
+    "pve"
+  ],
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 443,
+  "documentation": "https://docs.fluxer.com/operator/",
+  "website": "https://fluxer.com/",
+  "repository": "https://github.com/fluxerapp/fluxer",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/fluxer.webp",
+  "description": "Fluxer is an open source chat and VoIP platform and a self-hostable alternative to Discord. People join communities with text channels, voice and video calls, screen sharing, direct messages, roles and moderation tools, from the web app or the desktop and mobile apps.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/fluxer.sh",
+      "config_path": "/etc/fluxer/fluxer.env",
+      "resources": {
+        "cpu": 2,
+        "ram": 2048,
+        "hdd": 12,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "Get the setup token with `/opt/fluxer/current/bin/fluxerd setup-token` in the container, open https://<IP> and accept the self-signed certificate to create the first admin.",
+      "type": "info"
+    },
+    {
+      "text": "Without var_fluxer_domain the instance uses the container IP, so give the container a fixed address. A public domain needs ports 80 and 443 reachable for its Let's Encrypt certificate.",
+      "type": "warning"
+    },
+    {
+      "text": "Voice and video need TCP 7881 and UDP 7882 forwarded to the container.",
+      "type": "info"
+    }
+  ],
+  "app_vars": [
+    {
+      "name": "var_fluxer_domain",
+      "label": "Domain",
+      "type": "text",
+      "default": "",
+      "help": "e.g. chat.example.com; defaults to the container IP with a self-signed certificate"
+    }
+  ]
+}
