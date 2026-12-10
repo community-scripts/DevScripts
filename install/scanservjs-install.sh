@@ -22,12 +22,11 @@ $STD apt install -y \
   tesseract-ocr
 msg_ok "Installed Dependencies"
 
-NODE_VERSION="22" setup_nodejs
+NODE_VERSION="24" setup_nodejs
 
 fetch_and_deploy_gh_release "scanservjs" "sbs20/scanservjs" "binary"
 
 msg_info "Starting scanservjs"
-systemctl unmask -q scanservjs
 systemctl enable -q --now scanservjs
 msg_ok "Started scanservjs"
 
