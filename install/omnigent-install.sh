@@ -91,13 +91,13 @@ RestartSec=10
 WantedBy=multi-user.target
 EOF
 systemctl enable -q --now omnigent-server
+$STD curl -fsS --retry 30 --retry-all-errors --retry-delay 2 http://127.0.0.1:8000/health
 msg_ok "Created Services"
 
 if [[ "${var_omnigent_runner:-yes}" == "yes" ]]; then
   NODE_VERSION="24" NODE_MODULE="@anthropic-ai/claude-code,@openai/codex" setup_nodejs
 
   msg_info "Connecting Omnigent Host"
-  $STD curl -fsS --retry 30 --retry-all-errors --retry-delay 2 http://127.0.0.1:8000/health
   $STD omnigent login http://127.0.0.1:8000 <<EOF
 admin
 ${ADMIN_PASS}
