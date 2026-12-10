@@ -1,0 +1,47 @@
+{
+  "name": "Traefik Manager",
+  "slug": "traefik-manager",
+  "categories": [
+    21
+  ],
+  "date_created": "2026-12-10",
+  "type": "addon",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 5000,
+  "documentation": "https://traefik-manager.xyzlab.dev/",
+  "website": "https://traefik-manager.xyzlab.dev/",
+  "repository": "https://github.com/chr0nzz/traefik-manager",
+  "architectures": ["amd64", "arm64"],
+  "platforms": ["pve"],
+  "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/traefik-manager.webp",
+  "description": "Traefik Manager is a web UI for Traefik that manages routes, middlewares, services and TLS options without hand-written YAML. It also shows certificates, access logs, CrowdSec decisions and the live Traefik state, and includes an editor for the static config.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "tools/addon/traefik-manager.sh",
+      "config_path": "/opt/traefik-manager_data/.env",
+      "resources": {
+        "cpu": null,
+        "ram": null,
+        "hdd": null,
+        "os": null,
+        "version": null
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "Run it inside an existing Debian Traefik LXC. It manages the files in Traefik's file provider directory.",
+      "type": "info"
+    },
+    {
+      "text": "The temporary first login password is shown at the end of the install, or with `journalctl -u traefik-manager | grep Password`.",
+      "type": "info"
+    }
+  ]
+}
