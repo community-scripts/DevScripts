@@ -62,7 +62,21 @@ function update_script() {
     msg_info "Starting OrcaSlicer MCP"
     systemctl start orcaslicer-mcp
     msg_ok "Started OrcaSlicer MCP"
-    msg_ok "Updated successfully!"
+    msg_ok "Updated OrcaSlicer successfully!"
+  fi
+
+  if check_for_gh_release "orcaslicer-mcp" "Estcool9/orcaslicer-mcp"; then
+    msg_info "Stopping OrcaSlicer MCP"
+    systemctl stop orcaslicer-mcp
+    msg_ok "Stopped OrcaSlicer MCP"
+
+    fetch_and_deploy_gh_release "orcaslicer-mcp" "Estcool9/orcaslicer-mcp" "tarball" "latest" "/opt/orcaslicer-mcp"
+    install -m 0644 /opt/orcaslicer-mcp/server.py /opt/orcaslicer-mcp/build_profiles.py /opt/orcaslicer/
+
+    msg_info "Starting OrcaSlicer MCP"
+    systemctl start orcaslicer-mcp
+    msg_ok "Started OrcaSlicer MCP"
+    msg_ok "Updated OrcaSlicer MCP successfully!"
   fi
   exit
 }
