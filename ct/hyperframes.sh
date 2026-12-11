@@ -8,7 +8,7 @@ source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_
 # License: MIT | https://github.com/community-scripts/DevScripts/raw/main/LICENSE
 # Source: https://github.com/heygen-com/hyperframes
 
-APP="HyperFrames CLI"
+APP="HyperFrames"
 var_tags="${var_tags:-development;video;editing;ai}"
 var_cpu="${var_cpu:-4}"
 var_ram="${var_ram:-4096}"
