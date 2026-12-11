@@ -8,7 +8,7 @@ source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_
 # License: MIT | https://github.com/community-scripts/DevScripts/raw/main/LICENSE
 # Source: https://github.com/OrcaSlicer/OrcaSlicer
 
-APP="OrcaSlicer MCP"
+APP="OrcaSlicer"
 var_tags="${var_tags:-3d-printing;mcp;automation}"
 var_cpu="${var_cpu:-4}"
 var_ram="${var_ram:-8192}"
