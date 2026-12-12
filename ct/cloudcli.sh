@@ -51,6 +51,28 @@ function update_script() {
     msg_error "No ${APP} Installation Found!"
     exit
   fi
+
+  CURRENT=$(node -p "require('/usr/lib/node_modules/@cloudcli-ai/cloudcli/package.json').version")
+  RELEASE=$(npm view @cloudcli-ai/cloudcli version)
+  if [[ "$CURRENT" == "$RELEASE" ]]; then
+    msg_ok "No update available: CloudCLI (${CURRENT})"
+    exit
+  fi
+
+  NODE_VERSION="26" setup_nodejs
+
+  msg_info "Stopping CloudCLI"
+  systemctl stop cloudcli
+  msg_ok "Stopped CloudCLI"
+
+  msg_info "Updating CloudCLI to ${RELEASE}"
+  $STD npm install -g "@cloudcli-ai/cloudcli@${RELEASE}"
+  msg_ok "Updated CloudCLI to ${RELEASE}"
+
+  msg_info "Starting CloudCLI"
+  systemctl start cloudcli
+  msg_ok "Started CloudCLI"
+  msg_ok "Updated successfully!"
   exit
 }
 
