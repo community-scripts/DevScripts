@@ -19,16 +19,27 @@ msg_ok "Installed Dependencies"
 
 NODE_VERSION="26" setup_nodejs
 
-msg_info "Installing CloudCLI and AI Tools"
 AGENT_PACKAGES=()
 IFS=',' read -ra AGENTS <<<"${var_cloudcli_agents:-claude}"
 for agent in "${AGENTS[@]}"; do
-  case "$agent" in
+  agent="${agent// /}"
+  case "${agent,,}" in
+  "") ;;
   claude) AGENT_PACKAGES+=("@anthropic-ai/claude-code") ;;
   codex) AGENT_PACKAGES+=("@openai/codex") ;;
   opencode) AGENT_PACKAGES+=("opencode-ai") ;;
+  *)
+    msg_error "Unknown AI tool '${agent}' in var_cloudcli_agents. Choose from: claude, codex, opencode."
+    exit 1
+    ;;
   esac
 done
+if [[ ${#AGENT_PACKAGES[@]} -eq 0 ]]; then
+  msg_error "var_cloudcli_agents lists no AI tool. Choose from: claude, codex, opencode."
+  exit 1
+fi
+
+msg_info "Installing CloudCLI and AI Tools"
 $STD npm install -g @cloudcli-ai/cloudcli "${AGENT_PACKAGES[@]}"
 msg_ok "Installed CloudCLI and AI Tools"
 
