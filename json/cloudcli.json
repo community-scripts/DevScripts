@@ -1,0 +1,64 @@
+{
+  "name": "CloudCLI",
+  "slug": "cloudcli",
+  "categories": [
+    20
+  ],
+  "date_created": "2026-12-12",
+  "type": "ct",
+  "platforms": [
+    "pve"
+  ],
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 3001,
+  "documentation": "https://cloudcli.ai/docs",
+  "website": "https://cloudcli.ai",
+  "repository": "https://github.com/siteboon/claudecodeui",
+  "architectures": [
+    "amd64"
+  ],
+  "logo": "https://cdn.jsdelivr.net/gh/siteboon/claudecodeui@main/public/logo.svg",
+  "description": "CloudCLI (formerly Claude Code UI) is a web interface for AI coding agents. It runs Claude Code, Codex, Cursor CLI and OpenCode sessions from any browser, desktop or phone, and manages projects, chat history, files and git, with a built-in terminal and plugins.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/cloudcli.sh",
+      "config_path": "",
+      "resources": {
+        "cpu": 2,
+        "ram": 4096,
+        "hdd": 10,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "app_vars": [
+    {
+      "name": "var_cloudcli_agents",
+      "label": "AI Tools",
+      "type": "text",
+      "default": "claude",
+      "help": "Comma-separated: claude, codex, opencode"
+    }
+  ],
+  "notes": [
+    {
+      "text": "Open the web UI right after install and create your account: until one exists, anyone who can reach port 3001 can claim it.",
+      "type": "warning"
+    },
+    {
+      "text": "Sign in to each AI tool from CloudCLI's settings before your first chat.",
+      "type": "info"
+    },
+    {
+      "text": "Cursor CLI, or a tool not picked at install, is added by hand, e.g. `curl https://cursor.com/install -fsS | bash`. Rerunning the script only updates CloudCLI.",
+      "type": "info"
+    }
+  ]
+}
