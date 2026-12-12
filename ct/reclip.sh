@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
+_CS_DEFAULT_URL="https://raw.githubusercontent.com/community-scripts/DevScripts/main"
 _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../core}/core/build.func"
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/community-scripts/core/main}/core/build.func")
 # Copyright (c) 2021-2026 community-scripts ORG
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
+# Author: Wesley Werneck (uelei)
+# License: MIT | https://github.com/community-scripts/DevScripts/raw/main/LICENSE
 # Source: https://github.com/averygan/reclip
 
 APP="Reclip"
@@ -38,26 +40,34 @@ function update_script() {
     [[ "$branch_status" -eq 1 ]] || exit "$branch_status"
   fi
 
-  setup_uv
+  PYTHON_VERSION="3.12" setup_uv
   fetch_and_deploy_gh_release "deno" "denoland/deno" "prebuild" "latest" "/usr/local/bin" "deno-$(arch_resolve "x86_64" "aarch64")-unknown-linux-gnu.zip"
 
-  msg_info "Stopping Service"
+  msg_info "Stopping Reclip"
   systemctl stop reclip
-  msg_ok "Stopped Service"
+  msg_ok "Stopped Reclip"
 
   if [[ "$branch_update" == true ]]; then
-    CLEAN_INSTALL=1 CLEAN_INSTALL_KEEP=".venv downloads" fetch_and_deploy_gh_branch "reclip" "averygan/reclip" "main"
+    CLEAN_INSTALL=1 CLEAN_INSTALL_KEEP="downloads" fetch_and_deploy_gh_branch "reclip" "averygan/reclip" "main"
   fi
 
   # Extractors need updates even when Reclip has no new commits.
   msg_info "Updating Reclip Dependencies"
-  cd /opt/reclip
+  cd /opt/reclip || exit 1
+  $STD uv venv --clear --python 3.12 .venv
   $STD uv pip install --python .venv/bin/python --upgrade -r requirements.txt "yt-dlp[default]" gunicorn
   msg_ok "Updated Reclip Dependencies"
 
-  msg_info "Starting Service"
+  if grep -q '^User=reclip$' /etc/systemd/system/reclip.service; then
+    msg_info "Updating Reclip Service"
+    sed -i -e 's/^User=reclip$/User=root/' -e '/^Group=reclip$/d' /etc/systemd/system/reclip.service
+    systemctl daemon-reload
+    msg_ok "Updated Reclip Service"
+  fi
+
+  msg_info "Starting Reclip"
   systemctl start reclip
-  msg_ok "Started Service"
+  msg_ok "Started Reclip"
   msg_ok "Updated successfully!"
   exit
 }
