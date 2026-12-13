@@ -53,6 +53,10 @@
       "type": "warning"
     },
     {
+      "text": "Create projects in /workspace with the folder browser or a full path: CloudCLI refuses folders under /root, and a typed ~/ path resolves there.",
+      "type": "info"
+    },
+    {
       "text": "Sign in to each AI tool from CloudCLI's settings before your first chat.",
       "type": "info"
     },

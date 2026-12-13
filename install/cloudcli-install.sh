@@ -44,6 +44,7 @@ $STD npm install -g @cloudcli-ai/cloudcli "${AGENT_PACKAGES[@]}"
 msg_ok "Installed CloudCLI and AI Tools"
 
 msg_info "Creating Service"
+mkdir -p /workspace
 cat <<EOF >/etc/systemd/system/cloudcli.service
 [Unit]
 Description=CloudCLI
@@ -57,6 +58,7 @@ WorkingDirectory=/root
 # Allows Claude Code's skip-permissions mode as root inside the LXC.
 Environment=IS_SANDBOX=1
 Environment=NODE_ENV=production
+Environment=WORKSPACES_ROOT=/workspace
 Environment=PATH=/root/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 ExecStart=/usr/bin/cloudcli start
 Restart=on-failure
