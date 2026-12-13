@@ -31,7 +31,7 @@ function update_script() {
   check_container_storage
   check_container_resources
 
-  if [[ ! -f /etc/gitlab-runner/config.toml ]]; then
+  if [[ ! -f /usr/bin/gitlab-runner ]]; then
     msg_error "No ${APP} Installation Found!"
     exit
   fi
@@ -47,11 +47,6 @@ function update_script() {
   msg_ok "Updated successfully!"
   exit
 }
-
-if [[ -n "${mode:-}" && -z "${var_gitlab_runner_token:-}" ]]; then
-  msg_error "var_gitlab_runner_token is required for unattended GitLab Runner installs."
-  exit 64
-fi
 
 start
 build_container
