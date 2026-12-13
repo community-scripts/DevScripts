@@ -42,13 +42,16 @@ $STD apt install -y gitlab-runner
 msg_ok "Installed GitLab Runner"
 
 msg_info "Registering GitLab Runner"
-$STD gitlab-runner register \
+if $STD gitlab-runner register \
   --non-interactive \
   --url "$var_gitlab_url" \
   --token "$var_gitlab_runner_token" \
-  --executor "shell"
-systemctl restart gitlab-runner
-msg_ok "Registered GitLab Runner"
+  --executor "shell"; then
+  systemctl restart gitlab-runner
+  msg_ok "Registered GitLab Runner"
+else
+  msg_warn "GitLab Runner registration failed, run 'gitlab-runner register' inside the container"
+fi
 
 motd_ssh
 customize
