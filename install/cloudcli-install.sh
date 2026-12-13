@@ -56,6 +56,8 @@ User=root
 WorkingDirectory=/root
 # Allows Claude Code's skip-permissions mode as root inside the LXC.
 Environment=IS_SANDBOX=1
+# Chrome refuses to run as root with its sandbox on: lets the Playwright MCP server launch it.
+Environment=PLAYWRIGHT_MCP_SANDBOX=false
 Environment=NODE_ENV=production
 Environment=PATH=/root/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 ExecStart=/usr/bin/cloudcli start
