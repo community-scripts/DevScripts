@@ -1,0 +1,47 @@
+{
+  "name": "Kuvasz",
+  "slug": "kuvasz",
+  "categories": [
+    9
+  ],
+  "date_created": "2026-12-13",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 8080,
+  "documentation": "https://kuvasz-uptime.dev/",
+  "website": "https://kuvasz-uptime.dev/",
+  "repository": "https://github.com/kuvasz-uptime/kuvasz",
+  "architectures": [
+    "amd64"
+  ],
+  "platforms": [
+    "pve"
+  ],
+  "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/kuvasz.webp",
+  "description": "Kuvasz is an open-source uptime and SSL monitoring service. It checks HTTP, ICMP, TCP, DNS, push and Docker monitors, sends alerts through many notification channels, and offers status pages, Prometheus metrics, a REST API and configuration as YAML.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/kuvasz.sh",
+      "config_path": "/opt/kuvasz/.env",
+      "resources": {
+        "cpu": 2,
+        "ram": 4096,
+        "hdd": 8,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "Log in as admin with the generated password from ADMIN_PASSWORD in /opt/kuvasz/.env.",
+      "type": "info"
+    }
+  ]
+}
