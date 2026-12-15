@@ -1,0 +1,63 @@
+{
+  "name": "RavenDB",
+  "slug": "ravendb",
+  "categories": [
+    8
+  ],
+  "date_created": "2026-12-15",
+  "type": "ct",
+  "platforms": ["pve"],
+  "updateable": true,
+  "privileged": false,
+  "architectures": [
+    "amd64"
+  ],
+  "interface_port": 8080,
+  "documentation": "https://docs.ravendb.net/",
+  "website": "https://ravendb.net/",
+  "repository": "https://github.com/ravendb/ravendb",
+  "logo": "https://avatars.githubusercontent.com/u/213792?v=4",
+  "description": "RavenDB is an ACID document database with a built-in management Studio. It stores JSON documents, keeps indexes on the server, and answers queries over HTTP and a TCP protocol used for subscriptions and clustering.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/ravendb.sh",
+      "config_path": "/etc/ravendb/settings.json",
+      "resources": {
+        "cpu": 2,
+        "ram": 2048,
+        "hdd": 8,
+        "os": "Ubuntu",
+        "version": "24.04"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "app_vars": [
+    {
+      "name": "var_unsecured_access",
+      "label": "Unsecured Access",
+      "type": "select",
+      "default": "PrivateNetwork",
+      "options": ["PrivateNetwork", "PublicNetwork", "Local"],
+      "help": "Who may open Studio without a certificate. PrivateNetwork is the default."
+    }
+  ],
+  "notes": [
+    {
+      "text": "Studio has no login and accepts private-network clients only. Secure the server with the RavenDB setup wizard before exposing it further.",
+      "type": "warning"
+    },
+    {
+      "text": "TCP port 38888 carries subscriptions and cluster traffic, in addition to Studio on port 8080.",
+      "type": "info"
+    },
+    {
+      "text": "For many databases, set vm.max_map_count=2000000 on the Proxmox host. A container cannot change that limit.",
+      "type": "info"
+    }
+  ]
+}
