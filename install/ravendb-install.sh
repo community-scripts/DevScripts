@@ -106,7 +106,7 @@ EOF
   chmod 644 /etc/ravendb/security/server.crt
   chmod 640 /etc/ravendb/security/server.pfx
   chmod 660 /etc/ravendb/settings.json
-  install -m 600 /etc/ravendb/security/server.pfx /root/ravendb.pfx
+  ravendb_setup=1
 fi
 msg_ok "Configured RavenDB"
 
@@ -117,6 +117,48 @@ if ! systemctl is-active --quiet ravendb; then
   exit 1
 fi
 msg_ok "Started RavenDB"
+
+if [[ "${ravendb_setup:-0}" -eq 1 ]]; then
+  msg_info "Creating the RavenDB admin certificate"
+  $STD openssl pkcs12 -in /etc/ravendb/security/server.pfx \
+    -out /etc/ravendb/security/server.pem -clcerts \
+    -passin "pass:${ravendb_cert_pass}" \
+    -passout "pass:${ravendb_cert_pass}" || {
+    msg_error "Failed to read the RavenDB server certificate"
+    exit 1
+  }
+  chmod 600 /etc/ravendb/security/server.pem
+  ravendb_admin_rc=1
+  for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do
+    if curl -fsSk --max-time 10 \
+      --cert "/etc/ravendb/security/server.pem:${ravendb_cert_pass}" \
+      -H "Content-Type: application/json" \
+      -d "{\"Name\":\"admin\",\"SecurityClearance\":\"ClusterAdmin\",\"Password\":\"${ravendb_cert_pass}\"}" \
+      -o /root/ravendb-admin.zip \
+      "https://127.0.0.1:8080/admin/certificates"; then
+      ravendb_admin_rc=0
+      break
+    fi
+    sleep 2
+  done
+  if [[ "$ravendb_admin_rc" -ne 0 ]]; then
+    msg_error "Failed to create the RavenDB admin certificate"
+    exit 1
+  fi
+  ensure_dependencies unzip || exit 1
+  mkdir -p /root/ravendb-admin
+  unzip -qo /root/ravendb-admin.zip -d /root/ravendb-admin
+  ravendb_admin_pfx=$(find /root/ravendb-admin -type f -name '*.pfx' -print -quit)
+  if [[ -z "$ravendb_admin_pfx" ]]; then
+    msg_error "RavenDB did not return an admin certificate"
+    exit 1
+  fi
+  install -m 600 "$ravendb_admin_pfx" /root/ravendb-admin.pfx
+  rm -rf /root/ravendb-admin /root/ravendb-admin.zip /etc/ravendb/security/server.pem
+  msg_ok "Created the RavenDB admin certificate"
+fi
+
+systemctl reset-failed proxmox-regenerate-snakeoil.service &>/dev/null || true
 
 motd_ssh
 customize

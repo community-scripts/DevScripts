@@ -38,7 +38,7 @@
   },
   "notes": [
     {
-      "text": "Import /root/ravendb.pfx into your browser as a client certificate and trust it. The password is in /etc/ravendb/settings.json.",
+      "text": "Trust /etc/ravendb/security/server.crt, then import /root/ravendb-admin.pfx. The password is in /etc/ravendb/settings.json.",
       "type": "warning"
     },
     {
