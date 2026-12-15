@@ -17,8 +17,6 @@ var_version="${var_version:-24.04}"
 var_unprivileged="${var_unprivileged:-1}"
 #var_arm64="${var_arm64:-no}" # unset = ask the user; set yes/no only when verified
 
-export var_unsecured_access="${var_unsecured_access:-}"
-
 header_info "$APP"
 variables
 color
@@ -95,5 +93,5 @@ description
 msg_ok "Completed Successfully!\n"
 echo -e "${CREATING}${GN}${APP} setup has been successfully initialized!${CL}"
 echo -e "${INFO}${YW}Access it using the following URL:${CL}"
-echo -e "${GATEWAY}${BGN}http://${IP}:8080${CL}"
-echo -e "${INFO}${YW}TCP port 38888 is used for subscriptions and cluster traffic.${CL}"
+echo -e "${GATEWAY}${BGN}https://${IP}:8080${CL}"
+echo -e "${INFO}${YW}Import /root/ravendb.pfx into your browser. The password is in /etc/ravendb/settings.json.${CL}"

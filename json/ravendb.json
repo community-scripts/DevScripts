@@ -36,19 +36,9 @@
     "username": null,
     "password": null
   },
-  "app_vars": [
-    {
-      "name": "var_unsecured_access",
-      "label": "Unsecured Access",
-      "type": "select",
-      "default": "PrivateNetwork",
-      "options": ["PrivateNetwork", "PublicNetwork", "Local"],
-      "help": "Who may open Studio without a certificate. PrivateNetwork is the default."
-    }
-  ],
   "notes": [
     {
-      "text": "Studio has no login and accepts private-network clients only. Secure the server with the RavenDB setup wizard before exposing it further.",
+      "text": "Import /root/ravendb.pfx into your browser as a client certificate and trust it. The password is in /etc/ravendb/settings.json.",
       "type": "warning"
     },
     {
