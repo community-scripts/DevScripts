@@ -1,0 +1,53 @@
+{
+  "name": "Olares",
+  "slug": "olares-vm",
+  "categories": [
+    2
+  ],
+  "date_created": "2026-12-16",
+  "type": "vm",
+  "platforms": ["pve"],
+  "updateable": false,
+  "privileged": false,
+  "architectures": [
+    "amd64"
+  ],
+  "interface_port": null,
+  "documentation": "https://www.olares.com/docs/manual/get-started/install-pve-iso",
+  "website": "https://www.olares.com/",
+  "repository": "https://github.com/beclab/Olares",
+  "logo": "https://cdn.jsdelivr.net/gh/beclab/Olares@main/docs/public/icon.png",
+  "description": "Olares is an open-source personal cloud OS built on Kubernetes. It runs self-hosted apps and local AI models from its own app market, with files, a password vault, a reader and remote access through its LarePass apps.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "vm/olares-vm.sh",
+      "config_path": "",
+      "resources": {
+        "cpu": 4,
+        "ram": 8192,
+        "hdd": 200,
+        "os": null,
+        "version": null
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": "olares",
+    "password": "olares"
+  },
+  "notes": [
+    {
+      "text": "Upstream marks Olares on Proxmox as not for production use. It needs an SSD; the install fails on a mechanical disk.",
+      "type": "warning"
+    },
+    {
+      "text": "The VM boots the Olares installer ISO (about 9 GB). Complete the install in the console, then activate it with the LarePass app and an Olares ID from a phone in the same network.",
+      "type": "info"
+    },
+    {
+      "text": "olares / olares is the console login of the underlying Ubuntu. Change it with passwd after the first login.",
+      "type": "warning"
+    }
+  ]
+}
