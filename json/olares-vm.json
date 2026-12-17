@@ -42,7 +42,7 @@
       "type": "warning"
     },
     {
-      "text": "The VM boots the Olares installer ISO (about 9 GB). Complete the install in the console, then activate it with the LarePass app and an Olares ID from a phone in the same network.",
+      "text": "The VM boots the Olares installer ISO (about 9 GB). Complete the install in the console, then activate it with the LarePass app and an Olares ID from a phone in the same network; only then the web UI runs at https://desktop.<olares-id>.olares.com.",
       "type": "info"
     },
     {

@@ -120,5 +120,6 @@ vm_next_steps \
   "Type /dev/sda as the target disk and confirm with yes; ignore NVIDIA driver warnings with Enter." \
   "After 'Installation completed successfully!', reboot the VM and detach the ISO (Hardware -> CD/DVD -> Remove)." \
   "Log in as olares / olares, change that password with passwd and check the install with: sudo olares-check" \
-  "Activate it with the LarePass app on a phone in the same network: Discover nearby Olares -> Install now -> Activate now."
+  "Activate it with the LarePass app on a phone in the same network: Discover nearby Olares -> Install now -> Activate now." \
+  "The web UI then runs at https://desktop.<olares-id>.olares.com (on the LAN: http://desktop.<olares-id>.olares.local)."
 vm_finish "VM created; complete the Olares installation in the Proxmox console."
