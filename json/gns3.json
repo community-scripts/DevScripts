@@ -1,0 +1,56 @@
+{
+  "name": "GNS3",
+  "slug": "gns3",
+  "categories": [
+    4
+  ],
+  "date_created": "2026-12-03",
+  "type": "ct",
+  "updateable": true,
+  "privileged": true,
+  "interface_port": 3080,
+  "documentation": "https://docs.gns3.com/",
+  "website": "https://www.gns3.com/",
+  "repository": "https://github.com/GNS3/gns3-server",
+  "architectures": ["amd64", "arm64"],
+  "platforms": ["pve", "incus"],
+  "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/gns3.webp",
+  "description": "GNS3 is a network emulator for building, testing and troubleshooting virtual and real network topologies. It runs Cisco IOS (Dynamips), QEMU appliances and VPCS hosts, and is driven from the GNS3 desktop client or its built-in web UI.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/gns3.sh",
+      "config_path": "/etc/gns3/gns3_server.conf",
+      "resources": {
+        "cpu": 4,
+        "ram": 4096,
+        "hdd": 20,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": "admin",
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "Sign in as admin with the password from /etc/gns3/gns3_server.conf. The desktop client must run the same 2.2.x version as the server.",
+      "type": "info"
+    },
+    {
+      "text": "QEMU appliances need KVM: on the host add 'lxc.cgroup2.devices.allow: c 10:232 rwm' and 'lxc.mount.entry: /dev/kvm dev/kvm none bind,optional,create=file' to the container config, then restart it.",
+      "type": "warning"
+    }
+  ],
+  "app_vars": [
+    {
+      "name": "var_gns3_password",
+      "label": "Admin Password",
+      "type": "password",
+      "secret": true,
+      "help": "Password for the GNS3 server API and web UI. Generated when left empty"
+    }
+  ]
+}
