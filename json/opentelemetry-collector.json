@@ -1,0 +1,47 @@
+{
+  "name": "OpenTelemetry Collector",
+  "slug": "opentelemetry-collector",
+  "categories": [
+    9
+  ],
+  "date_created": "2026-12-18",
+  "type": "addon",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": null,
+  "documentation": "https://opentelemetry.io/docs/collector/",
+  "website": "https://opentelemetry.io/docs/collector/",
+  "repository": "https://github.com/open-telemetry/opentelemetry-collector-releases",
+  "architectures": ["amd64", "arm64"],
+  "platforms": ["pve"],
+  "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/opentelemetry.webp",
+  "description": "The OpenTelemetry Collector receives, processes and exports traces, metrics and logs in a vendor-neutral way. This addon installs the contrib distribution into an existing Debian, Ubuntu or Alpine LXC, receives OTLP on ports 4317 and 4318, collects host metrics and forwards everything to an OTLP endpoint of your choice.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "tools/addon/opentelemetry-collector.sh",
+      "config_path": "/etc/otelcol-contrib/config.yaml",
+      "resources": {
+        "cpu": null,
+        "ram": null,
+        "hdd": null,
+        "os": null,
+        "version": null
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "Without an OTLP endpoint the data only goes to the collector log. Add exporters or receivers like filelog in `/etc/otelcol-contrib/config.yaml`, then restart the service.",
+      "type": "info"
+    },
+    {
+      "text": "Ports 4317 (gRPC) and 4318 (HTTP) accept data without authentication, keep them inside your network.",
+      "type": "warning"
+    }
+  ]
+}
