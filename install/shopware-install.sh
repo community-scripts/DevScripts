@@ -2,7 +2,7 @@
 
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: TaiKamilla
-# License: MIT | https://github.com/community-scripts/ProxmoxVED/raw/main/LICENSE
+# License: MIT | https://github.com/community-scripts/DevScripts/raw/main/LICENSE
 # Source: https://www.shopware.com/ | Github: https://github.com/shopware/shopware
 
 source /dev/stdin <<<"$FUNCTIONS_FILE_PATH"

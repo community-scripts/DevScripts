@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 
 # community-scripts ORG | saltminion Installer
+# Copyright (c) 2021-2026 community-scripts ORG
 # Author: bdvberg01
-# License: MIT
+# License: MIT | https://github.com/community-scripts/DevScripts/raw/main/LICENSE
 
 function header_info {
     clear

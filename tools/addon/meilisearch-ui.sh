@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 
 # community-scripts ORG | Meilisearch UI Addon Installer
+# Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk
-# License: MIT
+# License: MIT | https://github.com/community-scripts/DevScripts/raw/main/LICENSE
 
 if command -v curl >/dev/null 2>&1; then
   source <(curl -fsSL ${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/community-scripts/core/main}/core/core.func)

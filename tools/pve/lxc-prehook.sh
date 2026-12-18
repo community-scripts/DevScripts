@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 
-# Copyright (c) 2026 community-scripts ORG
+# Copyright (c) 2021-2026 community-scripts ORG
+# Author: MickLesk (CanbiZ)
+# License: MIT | https://github.com/community-scripts/DevScripts/raw/main/LICENSE
 # Optional Proxmox VE LXC Guest Customization Hook Installer
-# License: MIT
 #
 # Purpose:
 #   Installs a host-side hookscript system for optional LXC guest customization.
