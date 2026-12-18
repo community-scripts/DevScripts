@@ -1,0 +1,44 @@
+{
+  "name": "Kali Linux",
+  "slug": "kalilinux",
+  "categories": [
+    2
+  ],
+  "date_created": "2026-12-18",
+  "type": "ct",
+  "platforms": ["pve"],
+  "updateable": true,
+  "privileged": false,
+  "architectures": [
+    "amd64"
+  ],
+  "interface_port": null,
+  "documentation": "https://www.kali.org/docs/",
+  "website": "https://www.kali.org/",
+  "repository": "https://gitlab.com/kalilinux",
+  "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/kali-linux.webp",
+  "description": "Kali Linux is a Debian-based distribution for penetration testing, security research and digital forensics, maintained by OffSec. This creates a minimal Kali rolling container without the default tool set.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/kalilinux.sh",
+      "resources": {
+        "cpu": 2,
+        "ram": 2048,
+        "hdd": 8,
+        "os": "kali",
+        "version": "current"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": "root",
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "No tools are preinstalled. Add them with apt, e.g. apt install kali-linux-headless.",
+      "type": "info"
+    }
+  ]
+}
