@@ -154,6 +154,7 @@ msg_info "Configuring llama.cpp"
 chmod +x /opt/llama-cpp/llama-*
 echo "$var_backend" >/opt/llama-cpp_data/.backend
 echo "${GH_INCLUDE_PRERELEASE:-0}" >/opt/llama-cpp_data/.prerelease
+[[ "$var_offload_layers" =~ ^([0-9]+|auto|all)$ ]] || var_offload_layers=""
 if [[ -z "$var_offload_layers" ]]; then
   [[ "$var_backend" == "cpu" ]] && var_offload_layers=0 || var_offload_layers=999
 fi
