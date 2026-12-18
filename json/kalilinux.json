@@ -6,7 +6,9 @@
   ],
   "date_created": "2026-12-18",
   "type": "ct",
-  "platforms": ["pve"],
+  "platforms": [
+    "pve"
+  ],
   "updateable": true,
   "privileged": false,
   "architectures": [
@@ -17,7 +19,7 @@
   "website": "https://www.kali.org/",
   "repository": "https://gitlab.com/kalilinux",
   "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/kali-linux.webp",
-  "description": "Kali Linux is a Debian-based distribution for penetration testing, security research and digital forensics, maintained by OffSec. This creates a minimal Kali rolling container without the default tool set.",
+  "description": "Kali Linux is a Debian-based distribution for penetration testing, security research and digital forensics, maintained by OffSec. This creates a Kali rolling container with the Kali top 10 tools, such as nmap, Metasploit, Burp Suite, sqlmap and hydra.",
   "install_methods": [
     {
       "type": "default",
@@ -25,7 +27,7 @@
       "resources": {
         "cpu": 2,
         "ram": 2048,
-        "hdd": 8,
+        "hdd": 16,
         "os": "kali",
         "version": "current"
       }
@@ -37,7 +39,7 @@
   },
   "notes": [
     {
-      "text": "No tools are preinstalled. Add them with apt, e.g. apt install kali-linux-headless.",
+      "text": "Only the Kali top 10 tools are preinstalled. Add more with apt, e.g. apt install kali-linux-headless.",
       "type": "info"
     }
   ]

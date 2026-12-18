@@ -12,7 +12,7 @@ APP="Kali Linux"
 var_tags="${var_tags:-os}"
 var_cpu="${var_cpu:-2}"
 var_ram="${var_ram:-2048}"
-var_disk="${var_disk:-8}"
+var_disk="${var_disk:-16}"
 var_os="${var_os:-kali}"
 var_version="${var_version:-current}"
 #var_arm64="${var_arm64:-no}" # unset = ask the user; set yes/no only when verified

@@ -17,6 +17,10 @@ msg_info "Installing Base Dependencies"
 $STD apt install -y curl wget ca-certificates procps
 msg_ok "Installed Base Dependencies"
 
+msg_info "Installing Kali Linux Top 10 Tools"
+$STD apt install -y kali-tools-top10
+msg_ok "Installed Kali Linux Top 10 Tools"
+
 motd_ssh
 customize
 cleanup_lxc
