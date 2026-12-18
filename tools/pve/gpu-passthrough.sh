@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 
 # Copyright (c) 2021-2026 community-scripts ORG
-# License: MIT
-# https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
+# Author: Chris Moriarty
+# License: MIT | https://github.com/community-scripts/DevScripts/raw/main/LICENSE
 
 set -Eeuo pipefail
 
