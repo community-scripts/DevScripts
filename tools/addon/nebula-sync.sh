@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 
 # community-scripts ORG | nebula-sync Addon Installer
+# Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
-# License: MIT
+# License: MIT | https://github.com/community-scripts/DevScripts/raw/main/LICENSE
 # Source: https://github.com/lovelaze/nebula-sync
 
 if command -v curl >/dev/null 2>&1; then

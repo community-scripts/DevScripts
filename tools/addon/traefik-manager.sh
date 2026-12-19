@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
 # community-scripts ORG | Traefik Manager Addon Installer
+# Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
 # License: MIT | https://github.com/community-scripts/DevScripts/raw/main/LICENSE
 # Source: https://github.com/chr0nzz/traefik-manager

@@ -1,10 +1,8 @@
 #!/usr/bin/env bash
 
-# Copyright (c) 2021-2024 tteck
-# Author: tteck
-# Co-Author: MickLesk (Canbiz)
-# License: MIT
-# https://github.com/tteck/Proxmox/raw/main/LICENSE
+# Copyright (c) 2021-2026 tteck | community-scripts ORG
+# Author: tteck | Co-Author: MickLesk (Canbiz)
+# License: MIT | https://github.com/community-scripts/DevScripts/raw/main/LICENSE
 # Source: https://github.com/roundcube/roundcubemail
 
 source /dev/stdin <<<"$FUNCTIONS_FILE_PATH"

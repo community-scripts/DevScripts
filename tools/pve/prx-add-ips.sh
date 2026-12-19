@@ -3,8 +3,9 @@
 # Proxmox Add-IPs (LXC + VMs → Tags)
 # -----------------------------------------------------------------
 # © 2021-2025 community-scripts ORG
+# Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
-# License: MIT
+# License: MIT | https://github.com/community-scripts/DevScripts/raw/main/LICENSE
 # -----------------------------------------------------------------
 
 APP="Proxmox Add-IPs"
