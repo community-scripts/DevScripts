@@ -15,11 +15,14 @@ update_os
 
 msg_info "Creating service user"
 $STD apt-get install -y sudo
-useradd -m -u 1000 -G audio,video,input,render,sudo retro
-loginctl enable-linger retro
-mkdir -p /run/user/1000
-chown retro:retro /run/user/1000
-echo "d /run/user/1000 0700 retro retro -" > /etc/tmpfiles.d/retro-user.conf
+if ! id retro >/dev/null 2>&1; then
+  $STD useradd -m -G audio,video,input,render,sudo retro
+fi
+RUID=$(id -u retro)
+$STD loginctl enable-linger retro
+mkdir -p "/run/user/$RUID"
+chown "retro:retro" "/run/user/$RUID"
+echo "d /run/user/$RUID 0700 retro retro -" > /etc/tmpfiles.d/retro-user.conf
 echo "L /run/udev/data - - - - /opt/host-udev-data" > /etc/tmpfiles.d/retro-udev.conf
 systemd-tmpfiles --create
 msg_ok "Created service user"
@@ -36,16 +39,16 @@ msg_ok "Installed dependencies"
 msg_info "Installing RetroArch (buildbot stable)"
 latest=$(get_latest_github_release "libretro/RetroArch")
 cd /tmp
-fetch_to_tmp "RetroArch.7z" "https://buildbot.libretro.com/stable/${latest}/linux/x86_64/RetroArch.7z"
-7z x RetroArch.7z -y >/dev/null 2>&1
-app=$(find /tmp -name '*.AppImage' | head -1)
+$STD curl -fsSL -o RetroArch.7z "https://buildbot.libretro.com/stable/${latest}/linux/x86_64/RetroArch.7z"
+7z x RetroArch.7z -y -o/tmp/ra >/dev/null 2>&1
+app=$(find /tmp/ra -name '*.AppImage' | head -1)
 chmod +x "$app" && "$app" --appimage-extract >/dev/null 2>&1
 mv /tmp/squashfs-root /opt/retroarch
 msg_ok "Installed RetroArch"
 
 msg_info "Installing Sunshine"
 SURL=$(curl -fsSL https://api.github.com/repos/LizardByte/Sunshine/releases/latest | grep browser_download_url | grep 'ubuntu24.04_amd64.deb' | cut -d'"' -f4 | head -1)
-fetch_to_tmp "sunshine.deb" "$SURL"
+$STD curl -fsSL -o /tmp/sunshine.deb "$SURL"
 $STD apt-get install -y /tmp/sunshine.deb
 msg_ok "Installed Sunshine"
 
@@ -53,8 +56,8 @@ msg_info "Installing libretro cores"
 CD=/home/retro/.config/retroarch/cores
 mkdir -p "$CD"
 for so in /usr/lib/x86_64-linux-gnu/libretro/*.so; do ln -sf "$so" "$CD/$(basename "$so")"; done
-fetch_to_tmp "cores.7z" "https://buildbot.libretro.com/stable/${latest}/linux/x86_64/RetroArch_cores.7z"
-7z x cores.7z -o/tmp/cores -y >/dev/null 2>&1
+$STD curl -fsSL -o /tmp/cores.7z "https://buildbot.libretro.com/stable/${latest}/linux/x86_64/RetroArch_cores.7z"
+7z x /tmp/cores.7z -y -o/tmp/cores >/dev/null 2>&1
 find /tmp/cores -name '*_libretro.so' -exec cp -f {} "$CD/" \; 2>/dev/null
 chown -R retro:retro "$CD"
 msg_ok "Installed libretro cores"
@@ -109,7 +112,7 @@ After=retro-x.service
 [Service]
 User=retro
 Environment=DISPLAY=:0
-Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=XDG_RUNTIME_DIR=/run/user/$RUID
 Environment=HOME=/home/retro
 ExecStart=/usr/bin/openbox
 ExecStartPost=-/bin/sh -c "DISPLAY=:0 unclutter -idle 0 -root >/dev/null 2>&1 &"
@@ -124,10 +127,10 @@ After=retro-x.service retro-wm.service
 [Service]
 User=retro
 Environment=DISPLAY=:0
-Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=XDG_RUNTIME_DIR=/run/user/$RUID
 Environment=HOME=/home/retro
 Environment=SDL_AUDIODRIVER=pipewire
-ExecStartPre=/bin/bash -c "for i in \$(seq 20); do XDG_RUNTIME_DIR=/run/user/1000 pactl info >/dev/null 2>&1 && break; sleep 0.5; done; XDG_RUNTIME_DIR=/run/user/1000 pactl list short sinks | grep -q retro_sink || XDG_RUNTIME_DIR=/run/user/1000 pactl load-module module-null-sink sink_name=retro_sink"
+ExecStartPre=/bin/bash -c "for i in \$(seq 20); do XDG_RUNTIME_DIR=/run/user/$RUID pactl info >/dev/null 2>&1 && break; sleep 0.5; done; XDG_RUNTIME_DIR=/run/user/$RUID pactl list short sinks | grep -q retro_sink || XDG_RUNTIME_DIR=/run/user/$RUID pactl load-module module-null-sink sink_name=retro_sink"
 ExecStart=/usr/bin/dbus-run-session -- /opt/retroarch/AppRun --menu
 Restart=always
 [Install]
@@ -140,7 +143,7 @@ After=retro-x.service
 [Service]
 User=retro
 Environment=DISPLAY=:0
-Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=XDG_RUNTIME_DIR=/run/user/$RUID
 Environment=HOME=/home/retro
 ExecStart=/usr/bin/sunshine
 LimitNICE=-15

@@ -32,9 +32,9 @@ function update_script() {
   msg_info "Updating RetroArch (buildbot stable)"
   latest=$(get_latest_github_release "libretro/RetroArch")
   cd /tmp
-  fetch_to_tmp "RetroArch.7z" "https://buildbot.libretro.com/stable/${latest}/linux/x86_64/RetroArch.7z"
-  7z x RetroArch.7z -y >/dev/null 2>&1
-  app=$(find /tmp -name '*.AppImage' | head -1)
+  $STD curl -fsSL -o RetroArch.7z "https://buildbot.libretro.com/stable/${latest}/linux/x86_64/RetroArch.7z"
+  7z x RetroArch.7z -y -o/tmp/ra >/dev/null 2>&1
+  app=$(find /tmp/ra -name '*.AppImage' | head -1)
   chmod +x "$app" && "$app" --appimage-extract >/dev/null 2>&1
   rm -rf /opt/retroarch && mv /tmp/squashfs-root /opt/retroarch
   chown -R retro:retro /opt/retroarch
