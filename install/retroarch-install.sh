@@ -28,7 +28,7 @@ systemd-tmpfiles --create
 msg_ok "Created service user"
 
 msg_info "Installing dependencies"
-$STD apt-get install -y --no-install-recommends xorg openbox pipewire pipewire-pulse wireplumber \
+$STD apt-get install -y --no-install-recommends xorg xvfb openbox pipewire pipewire-pulse wireplumber \
   imagemagick x11-apps joystick evtest unzip unclutter dbus-x11 curl ca-certificates p7zip-full \
   libretro-snes9x libretro-beetle-pce-fast libretro-gambatte libretro-genesisplusgx libretro-nestopia libretro-mgba libretro-beetle-psx
 if [ "${var_gpu:-yes}" = "yes" ] && [ "$(dpkg --print-architecture)" = "amd64" ]; then
@@ -63,7 +63,7 @@ chown -R retro:retro "$CD"
 msg_ok "Installed libretro cores"
 
 msg_info "Configuring Xorg"
-if [ "${var_gpu:-yes}" = "yes" ]; then
+if [ "${var_gpu:-yes}" = "yes" ] && [ -e /dev/dri/renderD128 ]; then
 cat <<'XEOF' > /etc/X11/xorg-retro.conf
 Section "Device"
     Identifier "GPU"
