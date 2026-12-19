@@ -28,11 +28,11 @@ systemd-tmpfiles --create
 msg_ok "Created service user"
 
 msg_info "Installing dependencies"
-$STD apt-get install -y xorg openbox pipewire pipewire-pulse wireplumber \
+$STD apt-get install -y --no-install-recommends xorg openbox pipewire pipewire-pulse wireplumber \
   imagemagick x11-apps joystick evtest unzip unclutter dbus-x11 curl ca-certificates p7zip-full \
   libretro-snes9x libretro-beetle-pce-fast libretro-gambatte libretro-genesisplusgx libretro-nestopia libretro-mgba libretro-beetle-psx
-if [ "${var_gpu:-yes}" = "yes" ]; then
-  $STD apt-get install -y intel-media-va-driver vainfo
+if [ "${var_gpu:-yes}" = "yes" ] && [ "$(dpkg --print-architecture)" = "amd64" ]; then
+  $STD apt-get install -y --no-install-recommends intel-media-va-driver vainfo
 fi
 msg_ok "Installed dependencies"
 
@@ -165,6 +165,11 @@ for kv in "video_vsync:false" "video_refresh_rate:60.000000" "video_hard_sync:fa
 done
 chown -R retro:retro /home/retro/.config/retroarch
 msg_ok "Configured RetroArch"
+
+msg_info "Cleaning up unit state"
+systemctl mask --now proxmox-regenerate-snakeoil.service 2>/dev/null || true
+systemctl reset-failed 2>/dev/null || true
+msg_ok "Cleaned up unit state"
 
 motd_ssh
 customize
