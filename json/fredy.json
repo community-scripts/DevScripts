@@ -1,0 +1,41 @@
+{
+  "name": "Fredy",
+  "slug": "fredy",
+  "categories": [0],
+  "date_created": "2026-12-13",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 9998,
+  "documentation": "https://fredy.orange-coding.net/",
+  "website": "https://fredy.orange-coding.net/",
+  "repository": "https://github.com/orangecoding/fredy",
+  "architectures": ["amd64"],
+  "platforms": ["pve"],
+  "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/fredy.webp",
+  "description": "Fredy finds new apartments and houses on German real estate portals such as ImmoScout24, Immowelt and WG-Gesucht. It runs search jobs on a schedule and sends new listings via Telegram, Slack, Discord, email or ntfy.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/fredy.sh",
+      "config_path": "/opt/fredy/conf/config.json",
+      "resources": {
+        "cpu": 2,
+        "ram": 2048,
+        "hdd": 8,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": "admin",
+    "password": "admin"
+  },
+  "notes": [
+    {
+      "text": "Change the default admin password after the first login.",
+      "type": "warning"
+    }
+  ]
+}
