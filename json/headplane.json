@@ -1,0 +1,59 @@
+{
+  "name": "Headplane",
+  "slug": "headplane",
+  "categories": [
+    4
+  ],
+  "date_created": "2026-12-15",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 3000,
+  "documentation": "https://headplane.net/",
+  "website": "https://headplane.net/",
+  "repository": "https://github.com/tale/headplane",
+  "architectures": ["amd64"],
+  "platforms": ["pve"],
+  "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/headplane.webp",
+  "description": "Headplane is a web interface for Headscale, the self-hosted Tailscale control server. It manages machines (expiry, routes, names, owners), ACLs and tags, DNS and Headscale settings, with optional OIDC sign-in.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/headplane.sh",
+      "config_path": "/etc/headplane/config.yaml",
+      "resources": {
+        "cpu": 2,
+        "ram": 2048,
+        "hdd": 6,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "Sign in at /admin with a Headscale API key: run `headscale apikeys create --expiration 90d` on the Headscale server. Headscale 0.27 or newer is required.",
+      "type": "info"
+    },
+    {
+      "text": "Headplane runs in its own container, so the Headscale config and DNS cannot be edited from the UI. That needs Headplane and Headscale on the same machine.",
+      "type": "info"
+    },
+    {
+      "text": "The UI is served over plain HTTP. Behind an HTTPS reverse proxy, set cookie_secure to true in the config.",
+      "type": "warning"
+    }
+  ],
+  "app_vars": [
+    {
+      "name": "var_headscale_url",
+      "label": "Headscale URL",
+      "type": "text",
+      "default": "http://headscale:8080"
+    }
+  ]
+}
