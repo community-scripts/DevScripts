@@ -12,8 +12,9 @@
   "documentation": "https://headplane.net/",
   "website": "https://headplane.net/",
   "repository": "https://github.com/tale/headplane",
-  "architectures": ["amd64"],
-  "platforms": ["pve"],
+  "platforms": [
+    "pve"
+  ],
   "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/headplane.webp",
   "description": "Headplane is a web interface for Headscale, the self-hosted Tailscale control server. It manages machines (expiry, routes, names, owners), ACLs and tags, DNS and Headscale settings, with optional OIDC sign-in.",
   "install_methods": [
@@ -36,11 +37,11 @@
   },
   "notes": [
     {
-      "text": "Sign in at /admin with a Headscale API key: run `headscale apikeys create --expiration 90d` on the Headscale server. Headscale 0.27 or newer is required. If the Headscale URL was left at its default, set it in /etc/headplane/config.yaml and restart headplane.",
+      "text": "Sign in at /admin with a Headscale API key from `headscale apikeys create`. Headscale 0.27 or newer is required.",
       "type": "info"
     },
     {
-      "text": "Headplane runs in its own container, so the Headscale config and DNS cannot be edited from the UI. That needs Headplane and Headscale on the same machine.",
+      "text": "If the Headscale URL was left at its default, set it in /etc/headplane/config.yaml and restart headplane. Editing the Headscale config and DNS from the UI needs Headscale on the same machine.",
       "type": "info"
     },
     {
