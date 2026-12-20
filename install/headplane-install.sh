@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # Copyright (c) 2021-2026 community-scripts ORG
-# Author: Thibaut
+# Author: Thibaut (Foufou-exe)
 # License: MIT | https://github.com/community-scripts/DevScripts/raw/main/LICENSE
 # Source: https://github.com/tale/headplane
 
@@ -39,6 +39,10 @@ headscale:
 EOF
 chmod 600 /etc/headplane/config.yaml
 msg_ok "Configured Headplane"
+
+if [[ "$var_headscale_url" == "http://headscale:8080" ]]; then
+  msg_warn "Headscale URL not set. Edit /etc/headplane/config.yaml, then run: systemctl restart headplane"
+fi
 
 msg_info "Creating Service"
 cat <<EOF >/etc/systemd/system/headplane.service

@@ -36,7 +36,7 @@
   },
   "notes": [
     {
-      "text": "Sign in at /admin with a Headscale API key: run `headscale apikeys create --expiration 90d` on the Headscale server. Headscale 0.27 or newer is required.",
+      "text": "Sign in at /admin with a Headscale API key: run `headscale apikeys create --expiration 90d` on the Headscale server. Headscale 0.27 or newer is required. If the Headscale URL was left at its default, set it in /etc/headplane/config.yaml and restart headplane.",
       "type": "info"
     },
     {
