@@ -201,7 +201,7 @@ enable_passthrough() {
   device_ids=$(echo "$lspci_output" | grep -Ei "vga|3d|display|audio" \
     | grep -i -e 'nvidia' -e 'AMD/ATI' \
     | sed -n 's/.*\[\([0-9a-fA-F]*:[0-9a-fA-F]*\)\].*/\1/p' \
-    | paste -sd ',' -)
+    | paste -sd ',' - || true)
 
   if [[ -n "$device_ids" ]]; then
     msg_ok "Detected GPU PCI IDs: ${BL}${device_ids}${CL}"
