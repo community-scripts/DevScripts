@@ -32,7 +32,7 @@ var_admin_pass="${var_admin_pass:-$(random_password 20)}"
 
 confirm_external_installer "https://hestiacp.com/" "https://raw.githubusercontent.com/hestiacp/hestiacp/release/install/hst-install-debian.sh"
 
-msg_info "Installing HestiaCP (Patience)"
+msg_info "Installing HestiaCP"
 $STD apt purge -y postfix
 curl_with_retry "https://raw.githubusercontent.com/hestiacp/hestiacp/release/install/hst-install-debian.sh" /tmp/hst-install-debian.sh
 $STD bash /tmp/hst-install-debian.sh \
