@@ -1,0 +1,67 @@
+{
+  "name": "ruTorrent",
+  "slug": "rutorrent",
+  "categories": [
+    11
+  ],
+  "date_created": "2026-12-22",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 80,
+  "documentation": "https://github.com/Novik/ruTorrent/wiki",
+  "website": "https://github.com/Novik/ruTorrent",
+  "repository": "https://github.com/Novik/ruTorrent",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "platforms": [
+    "pve"
+  ],
+  "logo": "https://cdn.jsdelivr.net/gh/Novik/ruTorrent@master/images/logo.png",
+  "description": "ruTorrent is a web front-end for the rTorrent BitTorrent client. It adds, starts and manages torrents from the browser, with plugins for RSS feeds, scheduling, ratio rules, torrent creation and file details.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/rutorrent.sh",
+      "config_path": "/opt/rutorrent/conf/config.local.php",
+      "resources": {
+        "cpu": 1,
+        "ram": 1024,
+        "hdd": 8,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": "admin",
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "The web UI is protected by HTTP basic auth; the login is in /opt/rutorrent_data/.env inside the container.",
+      "type": "info"
+    },
+    {
+      "text": "Downloads go to /opt/rutorrent_data/downloads. For incoming peer connections forward TCP port 50000 to the container.",
+      "type": "info"
+    }
+  ],
+  "app_vars": [
+    {
+      "name": "var_admin_user",
+      "label": "Web UI Username",
+      "type": "text",
+      "default": "admin"
+    },
+    {
+      "name": "var_admin_pass",
+      "label": "Web UI Password",
+      "type": "password",
+      "secret": true,
+      "help": "Generated when left empty"
+    }
+  ]
+}
