@@ -1,0 +1,48 @@
+{
+  "name": "NZBHydra2",
+  "slug": "nzbhydra2",
+  "categories": [
+    14
+  ],
+  "date_created": "2026-12-22",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 5076,
+  "documentation": "https://github.com/theotherp/nzbhydra2/wiki",
+  "website": "https://github.com/theotherp/nzbhydra2",
+  "repository": "https://github.com/theotherp/nzbhydra2",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "platforms": [
+    "pve"
+  ],
+  "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/nzbhydra.webp",
+  "description": "NZBHydra2 is a meta search for newznab indexers and torznab trackers. It queries all configured indexers at once, merges and deduplicates the results, and exposes a single newznab/torznab API for Sonarr, Radarr, Lidarr and other tools, with search history and indexer statistics.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/nzbhydra2.sh",
+      "config_path": "/opt/nzbhydra2_data/nzbhydra.yml",
+      "resources": {
+        "cpu": 1,
+        "ram": 1024,
+        "hdd": 4,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "NZBHydra2 starts without authentication. Set up a user under Config > Authorization before exposing it.",
+      "type": "warning"
+    }
+  ]
+}
