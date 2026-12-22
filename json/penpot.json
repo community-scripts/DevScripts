@@ -1,0 +1,51 @@
+{
+  "name": "Penpot",
+  "slug": "penpot",
+  "categories": [
+    20
+  ],
+  "date_created": "2026-12-22",
+  "type": "ct",
+  "platforms": ["pve"],
+  "updateable": true,
+  "privileged": false,
+  "architectures": ["amd64"],
+  "interface_port": 80,
+  "documentation": "https://help.penpot.app/",
+  "website": "https://penpot.app/",
+  "repository": "https://github.com/penpot/penpot",
+  "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/penpot.webp",
+  "description": "Penpot is an open-source design and prototyping platform for product teams. Designers and developers work together in the browser on vector designs, interactive prototypes, components and design tokens, with output built on open standards like SVG, CSS and HTML.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/penpot.sh",
+      "config_path": "/opt/penpot_data/.env",
+      "resources": {
+        "cpu": 4,
+        "ram": 8192,
+        "hdd": 20,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "app_vars": [
+    { "name": "var_admin_email", "label": "Admin Email", "type": "text", "default": "admin@penpot.local" },
+    { "name": "var_admin_password", "label": "Admin Password", "type": "password", "secret": true }
+  ],
+  "notes": [
+    {
+      "text": "Log in with ADMIN_EMAIL and ADMIN_PASSWORD from /opt/penpot_data/.env. Registration is off; invite users from a team or remove disable-registration from PENPOT_FLAGS and /opt/penpot_data/config.js.",
+      "type": "info"
+    },
+    {
+      "text": "Behind an HTTPS reverse proxy, set PENPOT_PUBLIC_URI and remove disable-secure-session-cookies from PENPOT_FLAGS in /opt/penpot_data/.env.",
+      "type": "warning"
+    }
+  ]
+}
