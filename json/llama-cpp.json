@@ -1,0 +1,60 @@
+{
+  "name": "llama.cpp",
+  "slug": "llama-cpp",
+  "categories": [
+    20
+  ],
+  "date_created": "2026-12-22",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 9931,
+  "documentation": "https://github.com/ggml-org/llama.cpp/tree/master/tools/server",
+  "website": "https://github.com/ggml-org/llama.cpp",
+  "repository": "https://github.com/ggml-org/llama.cpp",
+  "architectures": ["amd64", "arm64"],
+  "platforms": ["pve"],
+  "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/llama-cpp.webp",
+  "description": "llama.cpp runs large language models in GGUF format on CPUs and GPUs. Its llama-server offers an OpenAI- and Anthropic-compatible API and Llama Chat, a built-in web chat, and can download, load and unload several models on demand.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/llama-cpp.sh",
+      "config_path": "/opt/llama-cpp_data/.env",
+      "resources": {
+        "cpu": 4,
+        "ram": 8192,
+        "hdd": 30,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "The web chat and the API ask for the API key, LLAMA_API_KEY in /opt/llama-cpp_data/.env.",
+      "type": "info"
+    },
+    {
+      "text": "No model is installed: download one from the model picker in the web chat, or put GGUF files into /opt/llama-cpp_data/models and restart the llama-cpp service.",
+      "type": "info"
+    },
+    {
+      "text": "Model size sets the RAM and disk needed: raise both before loading models larger than a few GB.",
+      "type": "warning"
+    }
+  ],
+  "app_vars": [
+    {
+      "name": "var_api_key",
+      "label": "API Key",
+      "type": "password",
+      "secret": true,
+      "help": "Key for the web chat and API clients, generated when left empty"
+    }
+  ]
+}
