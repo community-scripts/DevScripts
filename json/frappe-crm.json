@@ -1,0 +1,59 @@
+{
+  "name": "Frappe CRM",
+  "slug": "frappe-crm",
+  "categories": [
+    25
+  ],
+  "date_created": "2026-12-22",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 80,
+  "documentation": "https://docs.frappe.io/crm",
+  "website": "https://frappe.io/crm",
+  "repository": "https://github.com/frappe/crm",
+  "architectures": [
+    "amd64"
+  ],
+  "platforms": [
+    "pve"
+  ],
+  "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/frappe-crm.webp",
+  "description": "Frappe CRM is an open source sales CRM built on the Frappe framework. It tracks leads, deals, contacts and organizations through a kanban pipeline, with email, call logs, notes, tasks and WhatsApp/Twilio integrations.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/frappe-crm.sh",
+      "config_path": "/opt/frappe-bench/.env",
+      "resources": {
+        "cpu": 2,
+        "ram": 6144,
+        "hdd": 15,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": "Administrator",
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "The CRM is at http://<IP>/crm. Log in as Administrator with ADMIN_PASSWORD from /opt/frappe-bench/.env inside the container.",
+      "type": "info"
+    },
+    {
+      "text": "The site name defaults to site1.local; set var_crm_site (e.g. the public hostname) before running the script to change it. The site answers on any host, so the container IP works too.",
+      "type": "info"
+    }
+  ],
+  "app_vars": [
+    {
+      "name": "var_crm_site",
+      "label": "Site name",
+      "type": "text",
+      "default": ""
+    }
+  ]
+}
