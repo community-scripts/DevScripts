@@ -16,7 +16,7 @@ update_os
 msg_info "Installing Redis"
 setup_deb822_repo \
   "redis" \
-  "https://packages.redis.io/gpg" \
+  "https://packages.redis.io/keys/deb" \
   "https://packages.redis.io/deb" \
   "trixie"
 $STD apt install -y redis-server
