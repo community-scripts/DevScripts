@@ -1,0 +1,47 @@
+{
+  "name": "Freqtrade",
+  "slug": "freqtrade",
+  "categories": [
+    23
+  ],
+  "date_created": "2026-12-22",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 8080,
+  "documentation": "https://www.freqtrade.io/en/stable/",
+  "website": "https://www.freqtrade.io/",
+  "repository": "https://github.com/freqtrade/freqtrade",
+  "architectures": ["amd64", "arm64"],
+  "platforms": ["pve"],
+  "logo": "https://cdn.jsdelivr.net/gh/freqtrade/freqtrade@develop/docs/images/logo.png",
+  "description": "Freqtrade is a crypto trading bot written in Python that runs your own strategies against all major exchanges. It supports dry-run paper trading, backtesting, hyperparameter optimisation and machine-learning based strategies. FreqUI, its web interface, shows open trades, profit and charts and lets you control the bot.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/freqtrade.sh",
+      "config_path": "/opt/freqtrade_data/config.json",
+      "resources": {
+        "cpu": 2,
+        "ram": 2048,
+        "hdd": 4,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": "freqtrader",
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "Log in to FreqUI with the api_server username and password from /opt/freqtrade_data/config.json.",
+      "type": "info"
+    },
+    {
+      "text": "The bot starts in dry-run mode with SampleStrategy on Binance. Exchange API keys go into the exchange section of config.json; set dry_run to false only after testing your own strategy.",
+      "type": "warning"
+    }
+  ]
+}
