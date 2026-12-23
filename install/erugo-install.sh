@@ -17,6 +17,7 @@ msg_info "Installing Dependencies"
 $STD apt install -y \
   caddy \
   cron \
+  imagemagick \
   libheif-examples \
   libimage-exiftool-perl \
   librsvg2-bin \
@@ -25,7 +26,6 @@ $STD apt install -y \
 msg_ok "Installed Dependencies"
 
 setup_ffmpeg
-setup_imagemagick
 PHP_VERSION="8.4" PHP_FPM="YES" PHP_MODULE="imap,ldap,memcached,mongodb,soap" PHP_MEMORY_LIMIT="4G" PHP_UPLOAD_MAX_FILESIZE="4G" PHP_POST_MAX_SIZE="4G" PHP_MAX_EXECUTION_TIME="1000" setup_php
 setup_composer
 NODE_VERSION="20" setup_nodejs
