@@ -16,7 +16,7 @@
     "pve"
   ],
   "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/headplane.webp",
-  "description": "Headplane is a web interface for Headscale, the self-hosted Tailscale control server. It manages machines (expiry, routes, names, owners), ACLs and tags, DNS and Headscale settings, with optional OIDC sign-in.",
+  "description": "Headplane is a web interface for Headscale, the self-hosted Tailscale control server. It manages machines (expiry, routes, names, owners), ACLs and tags, with optional OIDC sign-in. Running in its own container, it has no DNS or Headscale settings pages: those need Headplane on the same machine as Headscale.",
   "install_methods": [
     {
       "type": "default",
