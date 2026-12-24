@@ -318,7 +318,9 @@ setup_alpine() {
     unzip \
     zip
   ln -sf /usr/bin/php84 /usr/bin/php
-  $STD curl -fsSL https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer --quiet
+  curl -fsSL https://getcomposer.org/installer -o /tmp/composer-setup.php
+  $STD php /tmp/composer-setup.php --install-dir=/usr/local/bin --filename=composer --quiet
+  rm -f /tmp/composer-setup.php
   $STD rc-update add sshd default
   $STD rc-service sshd start
   msg_ok "Installed Dependencies"
