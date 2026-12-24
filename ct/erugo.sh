@@ -47,8 +47,8 @@ update_deb_based() {
     systemctl stop tusd
     msg_ok "Stopped tusd Service"
 
-    CLEAN_INSTALL=1 fetch_and_deploy_gh_release "tusd" "tus/tusd" "prebuild" "latest" "/opt/tusd" "tusd_linux_$(get_system_arch).tar.gz"
-    ln -sf "/opt/tusd/tusd_linux_$(get_system_arch)/tusd" /usr/local/bin/tusd
+    CLEAN_INSTALL=1 fetch_and_deploy_gh_release "tusd" "tus/tusd" "prebuild" "latest" "/opt/tusd" "tusd_linux_$(arch_resolve).tar.gz"
+    ln -sf "/opt/tusd/tusd_linux_$(arch_resolve)/tusd" /usr/local/bin/tusd
 
     msg_info "Starting tusd Service"
     systemctl start tusd
@@ -122,8 +122,8 @@ update_alpine() {
     $STD rc-service tusd stop
     msg_ok "Stopped tusd Service"
 
-    CLEAN_INSTALL=1 fetch_and_deploy_gh_release "tusd" "tus/tusd" "prebuild" "latest" "/opt/tusd" "tusd_linux_$(get_system_arch).tar.gz"
-    ln -sf "/opt/tusd/tusd_linux_$(get_system_arch)/tusd" /usr/local/bin/tusd
+    CLEAN_INSTALL=1 fetch_and_deploy_gh_release "tusd" "tus/tusd" "prebuild" "latest" "/opt/tusd" "tusd_linux_$(arch_resolve).tar.gz"
+    ln -sf "/opt/tusd/tusd_linux_$(arch_resolve)/tusd" /usr/local/bin/tusd
 
     msg_info "Starting tusd Service"
     $STD rc-service tusd start
@@ -150,7 +150,7 @@ update_alpine() {
     msg_info "Updating Erugo"
     cd /opt/erugo || exit
     export COMPOSER_ALLOW_SUPERUSER=1
-    $STD composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+    $STD /usr/bin/php84 /usr/local/bin/composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
     $STD npm ci
     $STD npx vite build
     rm -rf /opt/erugo/node_modules /root/.npm
