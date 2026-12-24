@@ -272,7 +272,6 @@ setup_alpine() {
     bash \
     caddy \
     caddy-openrc \
-    composer \
     curl \
     exiftool \
     ffmpeg \
@@ -319,6 +318,7 @@ setup_alpine() {
     unzip \
     zip
   ln -sf /usr/bin/php84 /usr/bin/php
+  $STD curl -fsSL https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer --quiet
   $STD rc-update add sshd default
   $STD rc-service sshd start
   msg_ok "Installed Dependencies"
