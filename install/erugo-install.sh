@@ -82,7 +82,7 @@ ERUGO_APP_CALLBACK_SCHEMES=erugo
 EOF
 
   export COMPOSER_ALLOW_SUPERUSER=1
-  $STD /usr/bin/php84 /usr/local/bin/composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+  $STD composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
   $STD npm ci
   $STD npx vite build
   rm -rf /opt/erugo/node_modules /root/.npm /root/.cache/node-gyp
