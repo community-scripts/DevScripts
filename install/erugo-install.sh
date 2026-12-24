@@ -353,7 +353,7 @@ setup_alpine() {
     /opt/erugo/bootstrap/cache \
     /run/php
 
-  TUSD_HOOK_SECRET=$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c 32)
+  TUSD_HOOK_SECRET=$(php -r "echo bin2hex(random_bytes(16));")
   JWT_SECRET=$(php -r "echo base64_encode(random_bytes(32));")
   ERUGO_VERSION=$(cat ~/.erugo 2>/dev/null || echo "unknown")
 
