@@ -82,7 +82,7 @@ ERUGO_APP_CALLBACK_SCHEMES=erugo
 EOF
 
   export COMPOSER_ALLOW_SUPERUSER=1
-  $STD composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+  $STD /usr/bin/php84 /usr/local/bin/composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
   $STD npm ci
   $STD npx vite build
   rm -rf /opt/erugo/node_modules /root/.npm /root/.cache/node-gyp
@@ -317,9 +317,11 @@ setup_alpine() {
     tzdata \
     unzip \
     zip
+  apk del 'php85*' >/dev/null 2>&1 || true
+  rm -f /usr/bin/composer
   ln -sf /usr/bin/php84 /usr/bin/php
   curl -fsSL https://getcomposer.org/installer -o /tmp/composer-setup.php
-  $STD php /tmp/composer-setup.php --install-dir=/usr/local/bin --filename=composer --quiet
+  $STD /usr/bin/php84 /tmp/composer-setup.php --install-dir=/usr/local/bin --filename=composer --quiet
   rm -f /tmp/composer-setup.php
   $STD rc-update add sshd default
   $STD rc-service sshd start
@@ -381,7 +383,7 @@ ERUGO_APP_CALLBACK_SCHEMES=erugo
 EOF
 
   export COMPOSER_ALLOW_SUPERUSER=1
-  $STD composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+  $STD /usr/bin/php84 /usr/local/bin/composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
   $STD npm ci
   $STD npx vite build
   rm -rf /opt/erugo/node_modules /root/.npm
