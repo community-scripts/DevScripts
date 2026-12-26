@@ -13,20 +13,13 @@ setting_up_container
 network_check
 update_os
 
-msg_info "Installing Dependencies"
-#$STD apt install -y \
-#  dependency1 \
-#  dependency2
-#msg_ok "Installed Dependencies"
-
 NODE_VERSION="24" setup_nodejs
 
-fetch_and_deploy_gh_release "OpenKNX-Suite" "OpenKNX/suite" "tarball"
+fetch_and_deploy_gh_release "openknx-suite" "OpenKNX/suite" "tarball"
 
 msg_info "Setting up Application"
 cd /opt/openknx-suite
-$STD npm ci
-$STD npm run build
+$STD node scripts/shared/build.js suite
 msg_ok "Set up Application"
 
 msg_info "Creating Service"
@@ -38,8 +31,8 @@ After=network.target
 [Service]
 Type=simple
 User=root
-WorkingDirectory=/opt/openknx-suite
-ExecStart=/usr/bin/node /opt/openknx-suite/app/start.mjs --data /opt/openknx-suite/data
+WorkingDirectory=/opt/openknx-suite/
+ExecStart=/usr/bin/node /opt/openknx-suite/build/suite/start.mjs --data /opt/openknx-suite/data
 Restart=on-failure
 RestartSec=5
 
