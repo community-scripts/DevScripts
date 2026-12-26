@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+_cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../core}/core/build.func"
+source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/community-scripts/core/main}/core/build.func")
+# Copyright (c) 2021-2026 community-scripts ORG
+# Author: Aleks1688
+# License: MIT | https://github.com/community-scripts/DevScripts/raw/main/LICENSE
+# Source: https://www.retroarch.com/
+
+APP="RetroArch"
+var_tags="${var_tags:-games;media}"
+var_cpu="${var_cpu:-4}"
+var_ram="${var_ram:-4096}"
+var_disk="${var_disk:-32}"
+var_os="${var_os:-ubuntu}"
+var_version="${var_version:-24.04}"
+var_unprivileged="${var_unprivileged:-0}"
+var_gpu="${var_gpu:-yes}"
+
+header_info "$APP"
+variables
+color
+catch_errors
+
+function update_script() {
+  header_info
+  check_container_storage
+  check_container_resources
+  if [[ ! -d /opt/retroarch ]]; then
+    msg_error "No ${APP} Installation Found!"
+    exit
+  fi
+  msg_info "Updating RetroArch (buildbot stable)"
+  latest=$(get_latest_github_release "libretro/RetroArch")
+  cd /tmp
+  $STD curl -fsSL -o RetroArch.7z "https://buildbot.libretro.com/stable/${latest}/linux/x86_64/RetroArch.7z"
+  7z x RetroArch.7z -y -o/tmp/ra >/dev/null 2>&1
+  app=$(find /tmp/ra -name '*.AppImage' | head -1)
+  chmod +x "$app" && "$app" --appimage-extract >/dev/null 2>&1
+  rm -rf /opt/retroarch && mv /tmp/squashfs-root /opt/retroarch
+  chown -R retro:retro /opt/retroarch
+  msg_ok "Updated RetroArch"
+  msg_info "Restarting services"
+  systemctl restart retro-x retro-wm retro-ra retro-sunshine
+  msg_ok "Restarted"
+  exit
+}
+
+start
+build_container
+description
+
+msg_ok "Completed Successfully!\n"
+echo -e "${INFO}${YW}Sunshine Web UI (create admin login, then pair Moonlight):${CL}"
+echo -e "${GATEWAY}${BGN}https://${IP}:47990${CL}"
