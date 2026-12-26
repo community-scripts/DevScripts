@@ -23,7 +23,7 @@ $STD npm ci
 $STD node scripts/shared/build.js suite
 msg_ok "Set up Application"
 
-mmsg_info "Configuring OpenKNX-Suite"
+msg_info "Configuring OpenKNX-Suite"
 cat <<EOF >/opt/openknx-suite.env
 OPENKNX_PASSWORD=$(openssl rand -hex 16)
 EOF
