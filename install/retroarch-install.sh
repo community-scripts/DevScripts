@@ -22,6 +22,8 @@ RUID=$(id -u retro)
 $STD loginctl enable-linger retro
 mkdir -p "/run/user/$RUID"
 chown "retro:retro" "/run/user/$RUID"
+mkdir -p /home/retro/.config/sunshine /home/retro/.config/retroarch
+chown -R retro:retro /home/retro/.config
 echo "d /run/user/$RUID 0700 retro retro -" > /etc/tmpfiles.d/retro-user.conf
 echo "L /run/udev/data - - - - /opt/host-udev-data" > /etc/tmpfiles.d/retro-udev.conf
 systemd-tmpfiles --create
@@ -163,7 +165,7 @@ for kv in "video_vsync:false" "video_refresh_rate:60.000000" "video_hard_sync:fa
   k=${kv%%:*}; v=${kv##*:}
   grep -q "^$k = " "$CFG" && sed -i "s|^$k = .*|$k = \"$v\"|" "$CFG" || echo "$k = \"$v\"" >> "$CFG"
 done
-chown -R retro:retro /home/retro/.config/retroarch
+chown -R retro:retro /home/retro/.config
 msg_ok "Configured RetroArch"
 
 msg_info "Cleaning up unit state"
