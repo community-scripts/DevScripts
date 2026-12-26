@@ -19,6 +19,7 @@ fetch_and_deploy_gh_release "openknx-suite" "OpenKNX/suite" "tarball"
 
 msg_info "Setting up Application"
 cd /opt/openknx-suite
+$STD npm ci
 $STD node scripts/shared/build.js suite
 msg_ok "Set up Application"
 
