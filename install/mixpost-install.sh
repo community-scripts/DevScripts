@@ -13,9 +13,6 @@ setting_up_container
 network_check
 update_os
 
-var_admin_email="${var_admin_email:-admin@example.com}"
-var_admin_pass="${var_admin_pass:-$(random_password 16)}"
-
 msg_info "Installing Dependencies"
 $STD apt install -y \
   nginx \
@@ -63,11 +60,6 @@ chmod 600 /opt/mixpost_data/.env
 ln -sf /opt/mixpost_data/.env /opt/mixpost/.env
 $STD php artisan key:generate --force
 $STD php artisan migrate --force
-SHELL_INTERACTIVE=1 $STD php artisan mixpost-auth:create <<EOF
-Admin
-${var_admin_email}
-${var_admin_pass}
-EOF
 $STD php artisan optimize
 chown -R www-data:www-data /opt/mixpost /opt/mixpost_data
 msg_ok "Configured Mixpost"

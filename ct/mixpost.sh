@@ -44,9 +44,21 @@ function update_script() {
     setup_composer
 
     msg_info "Updating Mixpost"
-    cd /opt/mixpost
+    rm -rf /opt/mixpost.new
+    $STD composer create-project --no-dev --no-interaction inovector/mixpostapp /opt/mixpost.new
+    cd /opt/mixpost.new
     $STD composer require "inovector/mixpost:${CHECK_UPDATE_RELEASE#v}" --update-no-dev --update-with-all-dependencies --no-interaction
+    # The migrations already run are recorded under the names of this install
+    rm -rf /opt/mixpost.new/storage /opt/mixpost.new/database
+    mv /opt/mixpost/database /opt/mixpost.new/database
+    rm -rf /opt/mixpost
+    mv /opt/mixpost.new /opt/mixpost
+    ln -s /opt/mixpost_data/storage /opt/mixpost/storage
+    ln -sf /opt/mixpost_data/.env /opt/mixpost/.env
+    cd /opt/mixpost
+    $STD php artisan storage:link --force
     $STD php artisan migrate --force
+    $STD php artisan mixpost:upgrade-database --force
     $STD php artisan optimize:clear
     $STD php artisan mixpost:clear-services-cache
     $STD php artisan mixpost:clear-settings-cache

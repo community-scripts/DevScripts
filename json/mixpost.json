@@ -31,32 +31,17 @@
     }
   ],
   "default_credentials": {
-    "username": "admin@example.com",
+    "username": null,
     "password": null
   },
   "notes": [
     {
-      "text": "Sign in with ADMIN_EMAIL and ADMIN_PASSWORD from /opt/mixpost_data/.env inside the container.",
+      "text": "Create the admin account in the web interface on the first visit.",
       "type": "info"
     },
     {
       "text": "Connecting social accounts needs a public domain: set APP_URL in /opt/mixpost_data/.env, then run `php artisan optimize` in /opt/mixpost. Facebook and X also need your own developer app keys under Services.",
       "type": "warning"
-    }
-  ],
-  "app_vars": [
-    {
-      "name": "var_admin_email",
-      "label": "Admin Email",
-      "type": "text",
-      "default": "admin@example.com"
-    },
-    {
-      "name": "var_admin_pass",
-      "label": "Admin Password",
-      "type": "password",
-      "secret": true,
-      "help": "Generated when left empty"
     }
   ]
 }
