@@ -23,25 +23,32 @@ $STD npm ci
 $STD node scripts/shared/build.js suite
 msg_ok "Set up Application"
 
+mmsg_info "Configuring OpenKNX-Suite"
+cat <<EOF >/opt/openknx-suite.env
+OPENKNX_PASSWORD=$(openssl rand -hex 16)
+EOF
+chmod 600 /opt/openknx-suite.env
+msg_ok "Configured OpenKNX-Suite"
+
 msg_info "Creating Service"
 cat <<EOF >/etc/systemd/system/openknx-suite.service
 [Unit]
-Description=OpenKNX Suite Service
-After=network.target
+Description=OpenKNX-Suite
+Wants=network-online.target
+After=network-online.target
 
 [Service]
 Type=simple
 User=root
-WorkingDirectory=/opt/openknx-suite/
-ExecStart=/usr/bin/node /opt/openknx-suite/build/suite/start.mjs --data /opt/openknx-suite/data
+WorkingDirectory=/opt/openknx-suite
+EnvironmentFile=/opt/openknx-suite.env
+ExecStart=/usr/bin/node build/suite/start.mjs --data /opt/openknx-suite/data
 Restart=on-failure
 RestartSec=5
 
 [Install]
 WantedBy=multi-user.target
 EOF
-systemctl enable -q --now openknx-suite
-msg_ok "Created Service"
 
 motd_ssh
 customize
