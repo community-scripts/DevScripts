@@ -32,7 +32,7 @@ function update_script() {
     exit
   fi
 
-  if check_for_gh_release "OpenKNX-Suite" "OpenKNX/suite"; then
+  if check_for_gh_release "openknx-suite" "OpenKNX/suite"; then
     msg_info "Stopping Service"
     systemctl stop appname
     msg_ok "Stopped Service"
