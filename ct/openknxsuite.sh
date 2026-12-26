@@ -10,9 +10,9 @@ source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_
 
 APP="OpenKNX Suite"
 var_tags="${var_tags:-automation}"
-var_cpu="${var_cpu:-2}"
-var_ram="${var_ram:-2048}"
-var_disk="${var_disk:-8}"
+var_cpu="${var_cpu:-1}"
+var_ram="${var_ram:-1024}"
+var_disk="${var_disk:-4}"
 var_os="${var_os:-debian}"
 var_version="${var_version:-13}"
 var_unprivileged="${var_unprivileged:-1}"
@@ -34,7 +34,7 @@ function update_script() {
 
   if check_for_gh_release "openknx-suite" "OpenKNX/suite"; then
     msg_info "Stopping Service"
-    systemctl stop appname
+    systemctl stop OpenKNX Suite
     msg_ok "Stopped Service"
 
     create_backup /opt/openknx-suite/.env
