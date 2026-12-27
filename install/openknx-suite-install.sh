@@ -25,7 +25,7 @@ msg_ok "Set up Application"
 msg_info "Configuring OpenKNX-Suite"
 OPENKNX_PWD="$(random_password)"
 cat <<EOF >~/openknx-suite.creds
-OpenKNX Suite Password $OPENKNX_PWD
+OpenKNX Suite Password: $OPENKNX_PWD
 EOF
 cat <<EOF >/opt/openknx-suite.env
 NODE_ENV=production
