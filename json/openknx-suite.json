@@ -1,0 +1,42 @@
+{
+  "name": "OpenKNX Suite",
+  "slug": "openknx-suite",
+  "categories": [
+    20
+  ],
+  "date_created": "2026-12-27",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 6569,
+  "documentation": null,
+  "website": null,
+  "repository": "https://github.com/OpenKNX/suite",
+  "architectures": [
+    "amd64"
+  ],
+  "platforms": [
+    "pve"
+  ],
+  "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/openknx-suite.webp",
+  "description": "The OpenKNX Suite is a collection of tools for KNX and OpenKNX devices: the OpenKNX Editor, an alternative to the official ETS, the OpenKNX Device Manager for managing your OpenKNX devices, the OpenKNX Viewer for browsing KNX projects, and OpenKNX Virtual, a virtual KNX bus for testing.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/openknx-suite.sh",
+      "config_path": "/opt/openknx-suite.env",
+      "resources": {
+        "cpu": 1,
+        "ram": 1024,
+        "hdd": 4,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": []
+}
