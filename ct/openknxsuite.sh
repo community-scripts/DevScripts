@@ -41,7 +41,9 @@ function update_script() {
     create_backup /opt/data
 
     CLEAN_INSTALL=1 fetch_and_deploy_gh_release "openknx-suite" "OpenKNX/suite" "tarball"
-
+    npm ci
+    node scripts/shared/build.js suite
+    
     restore_backup
 
     msg_info "Starting Service"
