@@ -18,13 +18,14 @@ $STD apt install -y git
 msg_ok "Installed Dependencies"
 
 msg_info "Installing Claude Code"
+download_gpg_key "https://downloads.claude.ai/keys/claude-code.asc" "/usr/share/keyrings/claude-code.gpg" "dearmor"
+verify_gpg_fingerprint "/usr/share/keyrings/claude-code.gpg" "31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE"
 setup_deb822_repo \
   "claude-code" \
-  "https://downloads.claude.ai/keys/claude-code.asc" \
+  "/usr/share/keyrings/claude-code.gpg" \
   "https://downloads.claude.ai/claude-code/apt/stable" \
   "stable" \
   "main"
-verify_gpg_fingerprint "/etc/apt/keyrings/claude-code.gpg" "31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE"
 $STD apt install -y claude-code
 msg_ok "Installed Claude Code"
 

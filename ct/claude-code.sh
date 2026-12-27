@@ -33,7 +33,11 @@ function update_script() {
   fi
 
   msg_info "Updating Claude Code"
-  apt_update_safe
+  $STD apt update -o APT::Update::Error-Mode=any
+  if ! apt list --upgradable claude-code 2>/dev/null | grep -q '^claude-code/'; then
+    msg_ok "Claude Code is already up to date"
+    exit
+  fi
   $STD apt install -y --only-upgrade claude-code
   msg_ok "Updated Claude Code"
   msg_ok "Updated successfully!"
