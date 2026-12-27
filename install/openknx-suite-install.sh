@@ -23,7 +23,7 @@ $STD node scripts/shared/build.js suite
 msg_ok "Set up Application"
 
 msg_info "Configuring OpenKNX-Suite"
-OPENKNX_PWD="$(random_password)
+OPENKNX_PWD="$(random_password)"
 echo "OpenKNX Suite Password: $OPENKNX_PWD" >>~/$APPLICATION.creds
 cat <<EOF >/opt/openknx-suite.env
 NODE_ENV=production
