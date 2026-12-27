@@ -1,0 +1,47 @@
+{
+  "name": "Claude Code",
+  "slug": "claude-code",
+  "categories": [
+    20
+  ],
+  "date_created": "2026-12-27",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": null,
+  "documentation": "https://code.claude.com/docs",
+  "website": "https://code.claude.com/docs",
+  "repository": "https://github.com/anthropics/claude-code",
+  "architectures": ["amd64"],
+  "platforms": ["pve"],
+  "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/claude.webp",
+  "description": "Claude Code is Anthropic's coding agent for the terminal. It reads and edits files, runs commands and handles git work from plain language requests, so a container of its own keeps that work away from the Proxmox VE host and other guests.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/claude-code.sh",
+      "config_path": "/root/.claude/settings.json",
+      "resources": {
+        "cpu": 2,
+        "ram": 4096,
+        "hdd": 10,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "Run claude in the container and sign in. This needs a paid Claude plan or an Anthropic Console account.",
+      "type": "info"
+    },
+    {
+      "text": "Claude Code runs as root here and can change anything in the container. Do not mount host directories you are not willing to lose.",
+      "type": "warning"
+    }
+  ]
+}
