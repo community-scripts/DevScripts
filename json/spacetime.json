@@ -1,0 +1,47 @@
+{
+  "name": "Spacetime",
+  "slug": "spacetime",
+  "categories": [
+    8
+  ],
+  "date_created": "2026-12-27",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 3000,
+  "documentation": "https://spacetimedb.com/docs",
+  "website": "https://spacetimedb.com",
+  "repository": "https://github.com/clockworklabs/SpacetimeDB",
+  "architectures": ["amd64"],
+  "platforms": ["pve"],
+  "logo": "https://cdn.jsdelivr.net/gh/clockworklabs/SpacetimeDB@master/images/dark/logo.svg",
+  "description": "Spacetime (formerly SpacetimeDB) is a reactive backend and real-time relational database that runs application logic directly inside the database as TypeScript, Rust, C#, or C++ modules. Clients connect straight to the database over HTTP and WebSockets with automatic real-time state synchronization.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/spacetime.sh",
+      "config_path": "/opt/spacetime_data/config.toml",
+      "resources": {
+        "cpu": 2,
+        "ram": 2048,
+        "hdd": 8,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "Spacetime has no built-in web UI; connect with the Spacetime CLI (`spacetime server add --url http://<IP>:3000 <name>`) or client SDKs, and check health at `http://<IP>:3000/health`.",
+      "type": "info"
+    },
+    {
+      "text": "Place a TLS reverse proxy in front of port 3000 before exposing the server beyond your LAN.",
+      "type": "warning"
+    }
+  ]
+}
