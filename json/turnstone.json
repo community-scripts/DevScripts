@@ -1,0 +1,44 @@
+{
+  "name": "Turnstone",
+  "slug": "turnstone",
+  "categories": [20],
+  "date_created": "2026-12-06",
+  "type": "ct",
+  "platforms": ["pve"],
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 8090,
+  "documentation": "https://github.com/turnstonelabs/turnstone/tree/main/docs",
+  "website": "https://github.com/turnstonelabs/turnstone",
+  "repository": "https://github.com/turnstonelabs/turnstone",
+  "logo": "https://community-scripts.org/logo.svg",
+  "description": "Turnstone is a self-hosted AI agent orchestration platform for running tool-using agents with your own language models. It provides a browser-based console, server API, multi-node routing and integrations with external tools.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/turnstone.sh",
+      "config_path": "/etc/turnstone/config.toml",
+      "resources": {
+        "cpu": 2,
+        "ram": 2048,
+        "hdd": 5,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "Access the Turnstone Console on port 8090. The Turnstone Server/API listens on port 8080.",
+      "type": "info"
+    },
+    {
+      "text": "Follow the setup wizard in the Turnstone Console web interface to create your initial administrator account.",
+      "type": "info"
+    }
+  ]
+}
