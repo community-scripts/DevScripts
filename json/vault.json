@@ -1,0 +1,51 @@
+{
+  "name": "HashiCorp Vault",
+  "slug": "vault",
+  "categories": [
+    6
+  ],
+  "date_created": "2026-12-27",
+  "type": "ct",
+  "platforms": ["pve"],
+  "updateable": true,
+  "privileged": false,
+  "architectures": ["amd64"],
+  "interface_port": 8200,
+  "documentation": "https://developer.hashicorp.com/vault/docs",
+  "website": "https://developer.hashicorp.com/vault",
+  "repository": "https://github.com/hashicorp/vault",
+  "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/hashicorp-vault.webp",
+  "description": "Vault is a secrets manager from HashiCorp. It stores API keys, passwords and certificates behind access policies, issues short-lived credentials for databases and clouds, and encrypts data for your applications. It is source-available under the Business Source License.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/vault.sh",
+      "config_path": "/etc/vault.d/vault.hcl",
+      "resources": {
+        "cpu": 1,
+        "ram": 1024,
+        "hdd": 4,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "Initialize Vault in the web UI on first access. Keep the unseal keys and root token outside the container: without the unseal keys the data cannot be recovered.",
+      "type": "warning"
+    },
+    {
+      "text": "Vault is sealed after every restart, including reboots and updates. Unseal it with your unseal keys.",
+      "type": "warning"
+    },
+    {
+      "text": "The web UI uses a self-signed certificate, so the browser shows a warning.",
+      "type": "info"
+    }
+  ]
+}
