@@ -24,11 +24,11 @@ $STD node scripts/shared/build.js suite
 msg_ok "Set up Application"
 
 msg_info "Configuring OpenKNX-Suite"
-cat <<EOF >/opt/openknx-suite.env
+cat <<EOF >/opt/openknx-suite/.env
 NODE_ENV=production
 OPENKNX_PASSWORD=$(openssl rand -hex 16)
 EOF
-chmod 600 /opt/openknx-suite.env
+chmod 600 /opt/openknx-suite/.env
 msg_ok "Configured OpenKNX-Suite"
 
 msg_info "Creating Service"
@@ -42,8 +42,8 @@ After=network-online.target
 Type=simple
 User=root
 WorkingDirectory=/opt/openknx-suite
-EnvironmentFile=/opt/openknx-suite.env
-ExecStart=/usr/bin/node build/suite/start.mjs --data /opt/data
+EnvironmentFile=/opt/openknx-suite/.env
+ExecStart=/usr/bin/node build/suite/start.mjs --data /opt/openknx-suite/data
 Restart=on-failure
 RestartSec=5
 
