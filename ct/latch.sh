@@ -42,8 +42,9 @@ function update_script() {
     msg_ok "Stopped ${APP}"
 
     msg_info "Updating ${APP} to v${RELEASE}"
+    ARCH="$(dpkg --print-architecture)"
     TMP_BIN="$(mktemp /opt/latch/latch-server.new.XXXXXX)"
-    curl -fsSL "https://github.com/FusionBitSoft/latch/releases/download/v${RELEASE}/fusionbit-linux-amd64" -o "${TMP_BIN}"
+    curl -fsSL "https://github.com/FusionBitSoft/latch/releases/download/v${RELEASE}/fusionbit-linux-${ARCH}" -o "${TMP_BIN}"
     chmod +x "${TMP_BIN}"
     mv -f "${TMP_BIN}" /opt/latch/latch-server
     echo "${RELEASE}" >/opt/latch_version.txt

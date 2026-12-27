@@ -19,8 +19,9 @@ msg_ok "Installed Dependencies"
 
 msg_info "Installing Latch"
 mkdir -p /opt/latch /var/lib/latch
+ARCH="$(dpkg --print-architecture)"
 RELEASE=$(curl -fsSL https://api.github.com/repos/FusionBitSoft/latch/releases/latest | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/' | sed 's/^v//')
-curl -fsSL "https://github.com/FusionBitSoft/latch/releases/download/v${RELEASE}/fusionbit-linux-amd64" -o /opt/latch/latch-server
+curl -fsSL "https://github.com/FusionBitSoft/latch/releases/download/v${RELEASE}/fusionbit-linux-${ARCH}" -o /opt/latch/latch-server
 chmod +x /opt/latch/latch-server
 echo "${RELEASE}" >/opt/latch_version.txt
 msg_ok "Installed Latch v${RELEASE}"
