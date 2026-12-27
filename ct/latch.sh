@@ -13,7 +13,8 @@ var_cpu="${var_cpu:-1}"
 var_ram="${var_ram:-512}"
 var_disk="${var_disk:-2}"
 var_os="${var_os:-debian}"
-var_version="${var_version:-12}"
+var_version="${var_version:-13}"
+var_arm64="${var_arm64:-yes}"
 var_unprivileged="${var_unprivileged:-1}"
 
 header_info "$APP"
@@ -25,37 +26,22 @@ function update_script() {
   header_info
   check_container_storage
   check_container_resources
-  if [[ ! -f /opt/latch/latch-server ]]; then
-    msg_error "No ${APP} installation found!"
+  if [[ ! -d /opt/latch ]]; then
+    msg_error "No Latch installation found!"
     exit
   fi
 
-  RELEASE=$(curl -fsSL https://api.github.com/repos/FusionBitSoft/latch/releases/latest | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/' | sed 's/^v//')
-  if [[ -z "${RELEASE}" ]]; then
-    msg_error "Could not determine latest ${APP} release from GitHub."
-    exit
-  fi
-
-  if [[ ! -f /opt/latch_version.txt ]] || [[ "${RELEASE}" != "$(cat /opt/latch_version.txt)" ]]; then
-    msg_info "Stopping ${APP}"
+  if check_for_gh_release "latch" "FusionBitSoft/latch"; then
+    msg_info "Stopping Latch"
     systemctl stop latch
-    msg_ok "Stopped ${APP}"
+    msg_ok "Stopped Latch"
 
-    msg_info "Updating ${APP} to v${RELEASE}"
-    ARCH="$(dpkg --print-architecture)"
-    TMP_BIN="$(mktemp /opt/latch/latch-server.new.XXXXXX)"
-    curl -fsSL "https://github.com/FusionBitSoft/latch/releases/download/v${RELEASE}/fusionbit-linux-${ARCH}" -o "${TMP_BIN}"
-    chmod +x "${TMP_BIN}"
-    mv -f "${TMP_BIN}" /opt/latch/latch-server
-    echo "${RELEASE}" >/opt/latch_version.txt
-    msg_ok "Updated ${APP} to v${RELEASE}"
+    fetch_and_deploy_gh_release "latch" "FusionBitSoft/latch" "singlefile" "latest" "/opt/latch" "fusionbit-linux-$(arch_resolve)"
 
-    msg_info "Starting ${APP}"
+    msg_info "Starting Latch"
     systemctl start latch
-    msg_ok "Started ${APP}"
-    msg_ok "Updated Successfully"
-  else
-    msg_ok "No update required. ${APP} is already at v${RELEASE}"
+    msg_ok "Started Latch"
+    msg_ok "Updated successfully!"
   fi
   exit
 }
@@ -64,7 +50,7 @@ start
 build_container
 description
 
-msg_ok "Completed Successfully!\n"
+msg_ok "Completed successfully!\n"
 echo -e "${CREATING}${GN}${APP} setup has been successfully initialized!${CL}"
 echo -e "${INFO}${YW} Access it using the following URL:${CL}"
 echo -e "${TAB}${GATEWAY}${BGN}http://${IP}:8105${CL}"
