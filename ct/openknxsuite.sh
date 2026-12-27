@@ -34,7 +34,7 @@ function update_script() {
 
   if check_for_gh_release "openknx-suite" "OpenKNX/suite"; then
     msg_info "Stopping Service"
-    systemctl stop openknx-suite
+    systemctl stop openknx-suite.service
     msg_ok "Stopped Service"
 
     create_backup /opt/openknx-suite.env
