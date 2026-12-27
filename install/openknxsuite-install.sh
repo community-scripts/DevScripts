@@ -15,7 +15,7 @@ update_os
 
 NODE_VERSION="24" setup_nodejs
 
-fetch_and_deploy_gh_release "openknx-suite" "OpenKNX/suite" "tarball"
+fetch_and_deploy_gh_release "openknx-suite" "OpenKNX/suite" "tarball" "2026-12-23-0941"
 
 msg_info "Setting up Application"
 cd /opt/openknx-suite
