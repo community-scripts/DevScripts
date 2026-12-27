@@ -42,13 +42,15 @@ Type=simple
 User=root
 WorkingDirectory=/opt/openknx-suite
 EnvironmentFile=/opt/openknx-suite.env
-ExecStart=/usr/bin/node build/suite/start.mjs --data /opt/openknx-suite/data
+ExecStart=/usr/bin/node build/suite/start.mjs --data /opt/data
 Restart=on-failure
 RestartSec=5
 
 [Install]
 WantedBy=multi-user.target
 EOF
+systemctl enable -q --now openknx-suite
+msg_ok "Created Services"
 
 motd_ssh
 customize
