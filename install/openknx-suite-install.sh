@@ -14,7 +14,6 @@ network_check
 update_os
 
 NODE_VERSION="24" setup_nodejs
-
 fetch_and_deploy_gh_release "openknx-suite" "OpenKNX/suite" "tarball" "2026-12-23-0941"
 
 msg_info "Setting up Application"
@@ -24,11 +23,13 @@ $STD node scripts/shared/build.js suite
 msg_ok "Set up Application"
 
 msg_info "Configuring OpenKNX-Suite"
-cat <<EOF >/opt/openknx-suite/.env
+OPENKNX_PWD="$(random_password)
+echo "OpenKNX Suite Password: $OPENKNX_PWD" >>~/$APPLICATION.creds
+cat <<EOF >/opt/openknx-suite.env
 NODE_ENV=production
-OPENKNX_PASSWORD=$(openssl rand -hex 16)
+OPENKNX_PASSWORD="${OPENKNX_PWD}"
 EOF
-chmod 600 /opt/openknx-suite/.env
+chmod 600 /opt/openknx-suite.env
 msg_ok "Configured OpenKNX-Suite"
 
 msg_info "Creating Service"
@@ -43,7 +44,7 @@ Type=simple
 User=root
 WorkingDirectory=/opt/openknx-suite
 EnvironmentFile=/opt/openknx-suite/.env
-ExecStart=/usr/bin/node build/suite/start.mjs --data /opt/openknx-suite/data
+ExecStart=/usr/bin/node build/suite/start.mjs --data /opt/openknx-suite_data
 Restart=on-failure
 RestartSec=5
 
