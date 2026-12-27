@@ -45,7 +45,7 @@ function update_script() {
     restore_backup
 
     msg_info "Starting Service"
-    systemctl start OpenKNX Suite
+    systemctl start openknx-suite.service
     msg_ok "Started Service"
     msg_ok "Updated successfully!"
   fi
