@@ -37,12 +37,15 @@ function update_script() {
     systemctl stop openknx-suite.service
     msg_ok "Stopped Service"
 
-    create_backup /opt/openknx-suite.env
-    create_backup /opt/data
+    create_backup /opt/openknx-suite/.env
 
-    CLEAN_INSTALL=1 fetch_and_deploy_gh_release "openknx-suite" "OpenKNX/suite" "tarball"
-    npm ci
-    node scripts/shared/build.js suite
+    CLEAN_INSTALL=1 CLEAN_INSTALL_KEEP="data" fetch_and_deploy_gh_release "openknx-suite" "OpenKNX/suite" "tarball"
+    
+    msg_info "Setting up Application"
+    cd /opt/openknx-suite
+    $STD npm ci
+    $STD node scripts/shared/build.js suite
+    msg_ok "Set up Application"
     
     restore_backup
 
