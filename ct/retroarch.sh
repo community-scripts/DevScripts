@@ -47,7 +47,8 @@ function update_script() {
   fi
   msg_ok "Updated RetroArch"
   systemctl restart retro-ra retro-sunshine 2>/dev/null || true
-  exit 0
+  msg_ok "Updated successfully!"
+  exit
 }
 
 start
