@@ -24,22 +24,21 @@ catch_errors
 
 function update_script() {
   header_info
-  check_container_storage
-  check_container_resources
   if [[ ! -d /opt/retroarch ]]; then
     msg_error "No ${APP} Installation Found!"
     exit
   fi
   msg_info "Updating RetroArch (buildbot stable)"
-  latest=$(get_latest_github_release "libretro/RetroArch") || latest=""
-  cd /tmp
+  latest=$(get_latest_github_release "libretro/RetroArch" 2>/dev/null) || latest=""
+  latest="${latest#v}"
+  cd /tmp || exit 0
   rm -rf /tmp/ra /tmp/squashfs-root
-  if [ -n "$latest" ] && curl -fsSL -o RetroArch.7z "https://buildbot.libretro.com/stable/${latest}/linux/x86_64/RetroArch.7z"; then
+  if [ -n "$latest" ] && curl -fsSL -o RetroArch.7z "https://buildbot.libretro.com/stable/${latest}/linux/x86_64/RetroArch.7z" 2>/dev/null; then
     7z x RetroArch.7z -y -o/tmp/ra >/dev/null 2>&1 || true
     app=$(find /tmp/ra -name '*.AppImage' 2>/dev/null | head -1)
     if [ -n "$app" ]; then
       chmod +x "$app" 2>/dev/null || true
-      "$app" --appimage-extract >/dev/null 2>&1 || true
+      ( cd /tmp && "$app" --appimage-extract >/dev/null 2>&1 ) || true
       if [ -d /tmp/squashfs-root ]; then
         rm -rf /opt/retroarch && mv /tmp/squashfs-root /opt/retroarch
         chown -R retro:retro /opt/retroarch
