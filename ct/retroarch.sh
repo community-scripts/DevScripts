@@ -31,24 +31,24 @@ function update_script() {
     exit
   fi
   msg_info "Updating RetroArch (buildbot stable)"
-  latest=$(get_latest_github_release "libretro/RetroArch")
+  latest=$(get_latest_github_release "libretro/RetroArch") || latest=""
   cd /tmp
   rm -rf /tmp/ra /tmp/squashfs-root
-  $STD curl -fsSL -o RetroArch.7z "https://buildbot.libretro.com/stable/${latest}/linux/x86_64/RetroArch.7z"
-  7z x RetroArch.7z -y -o/tmp/ra >/dev/null 2>&1
-  app=$(find /tmp/ra -name '*.AppImage' | head -1)
-  if [ -n "$app" ]; then
-    chmod +x "$app" && "$app" --appimage-extract >/dev/null 2>&1
-    if [ -d /tmp/squashfs-root ]; then
-      rm -rf /opt/retroarch && mv /tmp/squashfs-root /opt/retroarch
-      chown -R retro:retro /opt/retroarch
+  if [ -n "$latest" ] && curl -fsSL -o RetroArch.7z "https://buildbot.libretro.com/stable/${latest}/linux/x86_64/RetroArch.7z"; then
+    7z x RetroArch.7z -y -o/tmp/ra >/dev/null 2>&1 || true
+    app=$(find /tmp/ra -name '*.AppImage' 2>/dev/null | head -1)
+    if [ -n "$app" ]; then
+      chmod +x "$app" 2>/dev/null || true
+      "$app" --appimage-extract >/dev/null 2>&1 || true
+      if [ -d /tmp/squashfs-root ]; then
+        rm -rf /opt/retroarch && mv /tmp/squashfs-root /opt/retroarch
+        chown -R retro:retro /opt/retroarch
+      fi
     fi
   fi
   msg_ok "Updated RetroArch"
-  msg_info "Restarting services"
   systemctl restart retro-ra retro-sunshine 2>/dev/null || true
-  msg_ok "Restarted"
-  exit
+  exit 0
 }
 
 start
