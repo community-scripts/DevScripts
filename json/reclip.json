@@ -1,0 +1,49 @@
+{
+  "name": "Reclip",
+  "slug": "reclip",
+  "categories": [
+    11,
+    13
+  ],
+  "date_created": "2026-12-12",
+  "type": "ct",
+  "platforms": [
+    "pve"
+  ],
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 8899,
+  "documentation": "https://github.com/averygan/reclip#readme",
+  "website": "https://github.com/averygan/reclip",
+  "repository": "https://github.com/averygan/reclip",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "logo": "https://raw.githubusercontent.com/averygan/reclip/main/static/favicon.svg",
+  "description": "Reclip is a self-hosted video and audio downloader with a web interface. It supports MP4 video, MP3 audio extraction, quality selection, and bulk downloads from YouTube and other yt-dlp-supported sites.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/reclip.sh",
+      "config_path": "/etc/reclip.env",
+      "resources": {
+        "cpu": 2,
+        "ram": 1024,
+        "hdd": 8,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "Reclip has no built-in authentication. Keep access restricted to trusted users or place it behind an authenticated reverse proxy.",
+      "type": "warning"
+    }
+  ]
+}
