@@ -9,7 +9,7 @@
   "platforms": ["pve"],
   "updateable": true,
   "privileged": false,
-  "architectures": ["amd64"],
+  "architectures": ["amd64", "arm64"],
   "interface_port": 8200,
   "documentation": "https://developer.hashicorp.com/vault/docs",
   "website": "https://developer.hashicorp.com/vault",
