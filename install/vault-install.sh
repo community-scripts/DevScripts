@@ -24,7 +24,10 @@ msg_info "Installing Vault"
 $STD apt install -y vault
 msg_ok "Installed Vault"
 
+create_self_signed_cert "vault"
+
 msg_info "Configuring Vault"
+chown -R vault:vault /etc/ssl/vault
 cat <<EOF >/etc/vault.d/vault.hcl
 ui            = true
 disable_mlock = true
@@ -36,13 +39,13 @@ storage "file" {
 
 listener "tcp" {
   address       = "0.0.0.0:8200"
-  tls_cert_file = "/opt/vault/tls/tls.crt"
-  tls_key_file  = "/opt/vault/tls/tls.key"
+  tls_cert_file = "/etc/ssl/vault/vault.crt"
+  tls_key_file  = "/etc/ssl/vault/vault.key"
 }
 EOF
 cat <<EOF >/etc/profile.d/vault.sh
 export VAULT_ADDR=https://127.0.0.1:8200
-export VAULT_SKIP_VERIFY=true
+export VAULT_CACERT=/etc/ssl/vault/vault.crt
 EOF
 systemctl enable -q --now vault
 msg_ok "Configured Vault"
