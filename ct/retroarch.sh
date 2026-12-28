@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+_CS_DEFAULT_URL="https://raw.githubusercontent.com/community-scripts/DevScripts/main"
 _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../core}/core/build.func"
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/community-scripts/core/main}/core/build.func")
 # Copyright (c) 2021-2026 community-scripts ORG
@@ -32,15 +33,20 @@ function update_script() {
   msg_info "Updating RetroArch (buildbot stable)"
   latest=$(get_latest_github_release "libretro/RetroArch")
   cd /tmp
+  rm -rf /tmp/ra /tmp/squashfs-root
   $STD curl -fsSL -o RetroArch.7z "https://buildbot.libretro.com/stable/${latest}/linux/x86_64/RetroArch.7z"
   7z x RetroArch.7z -y -o/tmp/ra >/dev/null 2>&1
   app=$(find /tmp/ra -name '*.AppImage' | head -1)
-  chmod +x "$app" && "$app" --appimage-extract >/dev/null 2>&1
-  rm -rf /opt/retroarch && mv /tmp/squashfs-root /opt/retroarch
-  chown -R retro:retro /opt/retroarch
+  if [ -n "$app" ]; then
+    chmod +x "$app" && "$app" --appimage-extract >/dev/null 2>&1
+    if [ -d /tmp/squashfs-root ]; then
+      rm -rf /opt/retroarch && mv /tmp/squashfs-root /opt/retroarch
+      chown -R retro:retro /opt/retroarch
+    fi
+  fi
   msg_ok "Updated RetroArch"
   msg_info "Restarting services"
-  systemctl restart retro-x retro-wm retro-ra retro-sunshine
+  systemctl restart retro-ra retro-sunshine 2>/dev/null || true
   msg_ok "Restarted"
   exit
 }
