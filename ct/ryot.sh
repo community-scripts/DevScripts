@@ -55,6 +55,7 @@ function update_script() {
 
   installer="$(_cs_fetch_text "install/ryot-install.sh")"
   source /dev/stdin "$ryot_action" <<<"$installer"
+  msg_ok "Ryot updated successfully!"
   exit
 }
 
