@@ -1,0 +1,45 @@
+{
+  "name": "Latch",
+  "slug": "latch",
+  "categories": [
+    20,
+    21
+  ],
+  "date_created": "2026-12-27",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 8105,
+  "documentation": "https://github.com/FusionBitSoft/latch#readme",
+  "website": "https://github.com/FusionBitSoft/latch",
+  "logo": "https://raw.githubusercontent.com/FusionBitSoft/latch/main/assets/latch-icon.png",
+  "config_path": "/var/lib/latch",
+  "description": "Latch (by FusionBitSoft) is a lightweight, zero-CGo local AI proxy and 1-step editable memory layer (SparseMem + Directional-RLS LoopDetector) sitting in front of Ollama, llama.cpp, LM Studio, vLLM, or cloud OpenAI-compatible /v1 APIs. Includes a Paperless-ngx OCR ingest connector and MCP stdio server.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/latch.sh",
+      "resources": {
+        "cpu": 1,
+        "ram": 512,
+        "hdd": 2,
+        "os": "debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "Runs in sidecar mode (-no-local, < 20 MB RAM). Connect Ollama, llama.cpp, LM Studio, or an API key from the Providers page.",
+      "type": "info"
+    },
+    {
+      "text": "Health endpoint: http://<container-ip>:8105/v1/health — OpenAI-compatible base URL: http://<container-ip>:8105/v1",
+      "type": "info"
+    }
+  ]
+}
