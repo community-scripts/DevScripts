@@ -11,16 +11,6 @@ if [[ $ryot_action == install ]]; then
   color
   verb_ip6
   catch_errors
-fi
-
-# landlock_create_ruleset(NULL, 0, LANDLOCK_CREATE_RULESET_VERSION) on amd64 and arm64.
-landlock_error=$(perl -e 'print "$!" if syscall(444, 0, 0, 1) == -1 && !$!{ENOSYS}')
-if [[ -n "$landlock_error" ]]; then
-  msg_error "Ryot cannot query Landlock ($landlock_error). Check that the host enables Landlock at boot and allows it in this container."
-  exit 1
-fi
-
-if [[ $ryot_action == install ]]; then
   setting_up_container
   network_check
   update_os
@@ -49,10 +39,11 @@ msg_ok "Installed Ryot dependencies"
 
 CLEAN_INSTALL=1 fetch_and_deploy_gh_release "ryot" "IgnisDa/ryot" "tarball" "${CHECK_UPDATE_RELEASE:-latest}" "/opt/ryot-release" "" "v11."
 
+msg_warn "Testing the Ryot build from commit 0ae1588 before release"
 msg_info "Unpacking the native Ryot release"
 cd /opt/ryot-release || exit 1
 chmod 700 /opt/ryot-release
-$STD skopeo copy --retry-times 3 "docker://ghcr.io/ignisda/ryot:v$(<~/.ryot)" oci:image:ryot
+$STD skopeo copy --retry-times 3 "docker://ghcr.io/ignisda/ryot:sha-0ae1588" oci:image:ryot
 $STD umoci unpack --rootless --image image:ryot bundle
 rootfs=/opt/ryot-release/bundle/rootfs
 payload="$rootfs/home/ryot"
