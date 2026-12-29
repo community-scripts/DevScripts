@@ -5,138 +5,150 @@
 # License: MIT | https://github.com/community-scripts/DevScripts/raw/main/LICENSE
 # Source: https://github.com/IgnisDa/ryot
 
-source /dev/stdin <<<"$FUNCTIONS_FILE_PATH"
-color
-verb_ip6
-catch_errors
-setting_up_container
-network_check
-update_os
+ryot_action=${1:-install}
+if [[ $ryot_action == install ]]; then
+  source /dev/stdin <<<"$FUNCTIONS_FILE_PATH"
+  color
+  verb_ip6
+  catch_errors
+  setting_up_container
+  network_check
+  update_os
 
-msg_info "Installing Dependencies"
-$STD apt install -y \
-  build-essential \
-  nginx
-msg_ok "Installed Dependencies"
+  PG_VERSION="18" setup_postgresql
+  PG_DB_NAME="ryot" PG_DB_USER="ryot" PG_DB_EXTENSIONS="pg_trgm" setup_postgresql_db
 
-NODE_VERSION="24" NODE_MODULE="yarn" setup_nodejs
-PG_VERSION="18" setup_postgresql
-PG_DB_NAME="ryot" PG_DB_USER="ryot" PG_DB_EXTENSIONS="uuid-ossp,pg_trgm" setup_postgresql_db
-
-fetch_and_deploy_gh_release "ryot" "IgnisDa/ryot" "tarball"
-RUST_TOOLCHAIN="$(sed -n 's/^channel = "\(.*\)"/\1/p' /opt/ryot/rust-toolchain.toml)" RUST_PROFILE="minimal" setup_rust
-
-msg_info "Building Ryot (Patience)"
-cd /opt/ryot
-$STD yarn workspaces focus @ryot/root @ryot/frontend @ryot/transactional
-$STD yarn workspace @ryot/transactional build
-$STD yarn workspace @ryot/transactional copy-templates
-APP_VERSION="v$(cat ~/.ryot)" UNKEY_ROOT_KEY="" CARGO_PROFILE_RELEASE_LTO=false CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 \
-  $STD cargo build --locked --release --bin backend
-mv /opt/ryot/target/release/backend /opt/ryot/backend
-$STD yarn workspace @ryot/frontend build
-$STD yarn workspaces focus @ryot/frontend --production
-rm -rf /opt/ryot/target ~/.cargo/registry ~/.cargo/git ~/.yarn/berry
-msg_ok "Built Ryot"
-
-msg_info "Configuring Ryot"
-mkdir -p /opt/ryot_data
-cat <<EOF >/opt/ryot_data/.env
+  msg_info "Configuring Ryot"
+  mkdir -p /opt/ryot_data
+  install -m 600 /dev/null /opt/ryot_data/.env
+  cat <<EOF >/opt/ryot_data/.env
 DATABASE_URL=postgres://ryot:${PG_DB_PASS}@127.0.0.1:5432/ryot
 SERVER_ADMIN_ACCESS_TOKEN=$(openssl rand -hex 32)
-SERVER_BACKEND_HOST=127.0.0.1
-SERVER_BACKEND_PORT=5000
 FRONTEND_URL=http://${LOCAL_IP}:8000
 USERS_ALLOW_REGISTRATION=true
-API_URL=http://127.0.0.1:5000
-SESSION_SECRET=$(random_password 32)
-MOVIES_AND_SHOWS_TMDB_ACCESS_TOKEN=
-VIDEO_GAMES_TWITCH_CLIENT_ID=
-VIDEO_GAMES_TWITCH_CLIENT_SECRET=
+RYOT_PLUGIN__RYOT__MEDIA__TMDB_ACCESS_TOKEN=
+RYOT_PLUGIN__RYOT__MEDIA__TWITCH_CLIENT_ID=
+RYOT_PLUGIN__RYOT__MEDIA__TWITCH_CLIENT_SECRET=
 EOF
-chmod 600 /opt/ryot_data/.env
-msg_ok "Configured Ryot"
+  msg_ok "Configured Ryot"
+fi
 
-msg_info "Creating Services"
-cat <<EOF >/etc/systemd/system/ryot-backend.service
+msg_info "Installing Ryot dependencies"
+$STD apt install -y --no-install-recommends skopeo umoci
+msg_ok "Installed Ryot dependencies"
+
+CLEAN_INSTALL=1 fetch_and_deploy_gh_release "ryot" "IgnisDa/ryot" "tarball" "${CHECK_UPDATE_RELEASE:-latest}" "/opt/ryot-release" "" "v11."
+
+msg_info "Unpacking the native Ryot release"
+cd /opt/ryot-release || exit 1
+chmod 700 /opt/ryot-release
+$STD skopeo copy --retry-times 3 "docker://ghcr.io/ignisda/ryot:v$(<~/.ryot)" oci:image:ryot
+$STD umoci unpack --rootless --image image:ryot bundle
+rootfs=/opt/ryot-release/bundle/rootfs
+payload="$rootfs/home/ryot"
+"$rootfs/usr/local/bin/bun" --version >/dev/null
+items=(client dist node_modules packages plugins release-notes.json src)
+for item in "${items[@]}" dist/main.aot sandboxd/ryot-sandboxd; do
+  test -e "$payload/$item"
+done
+msg_ok "Unpacked the native Ryot release"
+
+if [[ $ryot_action == update ]]; then
+  msg_info "Stopping Ryot"
+  systemctl stop ryot
+  msg_ok "Stopped Ryot"
+fi
+
+msg_info "Installing Ryot"
+$STD bash /opt/ryot-release/kernel/sandbox/native/provision.sh \
+  "$rootfs/usr/local/libexec/ryot-sandbox-launcher" "$payload/sandboxd/ryot-sandboxd" "$payload/sandboxd/snapshots"
+cd /home/ryot || exit 1
+install -m 755 "$rootfs/usr/local/bin/bun" bun
+install -d -o ryot-backend -g ryot-backend logs storage tmp work
+for item in "${items[@]}"; do
+  rm -rf "$item"
+  mv "$payload/$item" .
+done
+rm -rf /opt/ryot-release
+$STD systemd-run --quiet --wait --pipe --uid=ryot-backend --working-directory=/home/ryot \
+  /home/ryot/bun run dist/prepare-sandbox-runtime.js
+msg_ok "Installed Ryot"
+
+if [[ $ryot_action == migrate ]]; then
+  msg_info "Migrating Ryot settings"
+  cd /opt/ryot_data || exit 1
+  if [[ ! -f .env.v10 ]]; then
+    install -m 600 .env .env.v10
+  fi
+  sed -E -i '
+    /^(SERVER_BACKEND_HOST|SERVER_BACKEND_PORT|API_URL|SESSION_SECRET)=/d
+    s/^MOVIES_AND_SHOWS_(TMDB_ACCESS_TOKEN|TVDB_API_KEY)=/RYOT_PLUGIN__RYOT__MEDIA__\1=/
+    s/^ANIME_AND_MANGA_MAL_CLIENT_ID=/RYOT_PLUGIN__RYOT__MEDIA__MAL_CLIENT_ID=/
+    s/^BOOKS_(GOOGLE_BOOKS_API_KEY|HARDCOVER_API_KEY)=/RYOT_PLUGIN__RYOT__MEDIA__\1=/
+    s/^COMIC_BOOK_(METRON_USERNAME|METRON_PASSWORD)=/RYOT_PLUGIN__RYOT__MEDIA__\1=/
+    s/^MUSIC_(SPOTIFY_CLIENT_ID|SPOTIFY_CLIENT_SECRET)=/RYOT_PLUGIN__RYOT__MEDIA__\1=/
+    s/^VIDEO_GAMES_(TWITCH_CLIENT_ID|TWITCH_CLIENT_SECRET|GIANT_BOMB_API_KEY)=/RYOT_PLUGIN__RYOT__MEDIA__\1=/
+    s/^PODCASTS_LISTENNOTES_API_TOKEN=/RYOT_PLUGIN__RYOT__MEDIA__LISTENNOTES_API_KEY=/
+    s/^SERVER_IMPORTER_TRAKT_CLIENT_ID=/RYOT_PLUGIN__RYOT__MEDIA__TRAKT_CLIENT_ID=/
+    s/^SERVER_PROGRESS_UPDATE_THRESHOLD=/RYOT_PLUGIN__RYOT__MEDIA__PROGRESS_UPDATE_THRESHOLD_HOURS=/
+  ' .env
+  msg_ok "Migrated Ryot settings"
+  msg_info "Stopping Ryot v10"
+  systemctl disable -q --now ryot-frontend ryot-backend
+  rm -f /etc/nginx/sites-enabled/ryot
+  if systemctl is-active --quiet nginx; then
+    systemctl reload nginx
+  fi
+  msg_ok "Stopped Ryot v10"
+fi
+
+if [[ $ryot_action != update ]]; then
+  msg_info "Creating the Ryot service"
+  cat <<EOF >/etc/systemd/system/ryot.service
 [Unit]
-Description=Ryot Backend
+Description=Ryot
 After=network.target postgresql.service
 Requires=postgresql.service
 
 [Service]
-Type=simple
-User=root
-WorkingDirectory=/opt/ryot
+User=ryot-backend
+WorkingDirectory=/home/ryot
 EnvironmentFile=/opt/ryot_data/.env
-ExecStart=/opt/ryot/backend
-Restart=on-failure
+Environment=NODE_ENV=production NODE_PATH=/home/ryot/node_modules
+ExecStartPre=+/usr/bin/install -d -m 0700 /run/ryot-sandboxd
+ExecStart=/home/ryot/bun --aot-program-file dist/main.aot
 RestartSec=5
 
 [Install]
 WantedBy=multi-user.target
 EOF
-cat <<EOF >/etc/systemd/system/ryot-frontend.service
-[Unit]
-Description=Ryot Frontend
-After=network.target ryot-backend.service
+  msg_ok "Created the Ryot service"
+fi
 
-[Service]
-Type=simple
-User=root
-WorkingDirectory=/opt/ryot/apps/frontend
-EnvironmentFile=/opt/ryot_data/.env
-Environment=NODE_ENV=production
-Environment=HOST=127.0.0.1
-Environment=PORT=3000
-ExecStart=/opt/ryot/apps/frontend/node_modules/.bin/react-router-serve ./build/server/index.js
-Restart=on-failure
-RestartSec=5
+msg_info "Waiting for Ryot to finish database migrations"
+systemctl start ryot
+until curl -fs --max-time 5 http://127.0.0.1:8000/api/system/health | jq -e '.status == "healthy"' >/dev/null; do
+  if ! systemctl is-active --quiet ryot; then
+    msg_error "Ryot failed to start. Check journalctl -u ryot before retrying."
+    exit 1
+  fi
+  sleep 2
+done
+msg_ok "Ryot is ready"
 
-[Install]
-WantedBy=multi-user.target
-EOF
-systemctl enable -q --now ryot-backend ryot-frontend
-msg_ok "Created Services"
+if [[ $ryot_action != update ]]; then
+  if [[ $ryot_action == migrate ]]; then
+    rm -f /etc/systemd/system/ryot-{backend,frontend}.service
+  fi
+  sed -i '/^RestartSec=/i Restart=on-failure' /etc/systemd/system/ryot.service
+  systemctl daemon-reload
+  systemctl enable -q ryot
+fi
 
-msg_info "Configuring Nginx"
-cat <<EOF >/etc/nginx/sites-available/ryot
-server {
-    listen 8000;
-    server_name _;
-    client_max_body_size 0;
-
-    proxy_set_header Host \$http_host;
-    proxy_set_header X-Real-IP \$remote_addr;
-    proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
-    proxy_set_header X-Forwarded-Proto \$scheme;
-
-    location /backend {
-        rewrite ^/backend/?(.*)\$ /\$1 break;
-        proxy_pass http://127.0.0.1:5000;
-    }
-
-    location /_i/ {
-        proxy_pass http://127.0.0.1:5000/webhooks/integrations/;
-    }
-
-    location /u/ {
-        rewrite ^/u/(.*)\$ /api/sharing/\$1?isAccountDefault=true break;
-        proxy_pass http://127.0.0.1:3000;
-    }
-
-    location /_s/ {
-        proxy_pass http://127.0.0.1:3000/api/sharing/;
-    }
-
-    location / {
-        proxy_pass http://127.0.0.1:3000;
-    }
-}
-EOF
-nginx_enable_site "ryot"
-msg_ok "Configured Nginx"
-
-motd_ssh
-customize
-cleanup_lxc
+if [[ $ryot_action == migrate ]]; then
+  msg_warn "Open /instance-admin with SERVER_ADMIN_ACCESS_TOKEN to review the migration and generate password reset links."
+elif [[ $ryot_action == install ]]; then
+  motd_ssh
+  customize
+  cleanup_lxc
+fi
