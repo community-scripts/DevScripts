@@ -1,0 +1,56 @@
+{
+  "name": "RetroArch",
+  "slug": "retroarch",
+  "categories": [
+    24
+  ],
+  "date_created": "2026-12-19",
+  "type": "ct",
+  "platforms": ["pve"],
+  "updateable": true,
+  "privileged": true,
+  "interface_port": 47990,
+  "documentation": "https://docs.retroarch.com/",
+  "website": "https://www.retroarch.com/",
+  "repository": "https://github.com/libretro/RetroArch",
+  "architectures": [
+    "amd64"
+  ],
+  "logo": "https://cdn.jsdelivr.net/gh/libretro/RetroArch@master/pkg/emulator.svg",
+  "description": "RetroArch is an open-source frontend for the libretro API, turning an LXC into a retro game console. Combined with Sunshine (host) and Moonlight (client) it streams NES, SNES, Mega Drive, Game Boy, PlayStation, N64, PSP and more to a TV or tablet over the LAN. With iGPU passthrough (Intel/AMD) it uses hardware rendering (glamor) and VAAPI video encoding; without a GPU it falls back to software rendering. Gamepads work through Moonlight's virtual Xbox controller. ROMs are provided by the admin via a host bind mount (NAS CIFS or a local folder) and are not bundled.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/retroarch.sh",
+      "resources": {
+        "cpu": 4,
+        "ram": 4096,
+        "hdd": 32,
+        "os": "Ubuntu",
+        "version": "24.04"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "The container must be privileged (var_unprivileged=0) to expose /dev/dri, /dev/uinput, /dev/uhid and /dev/input for GPU passthrough and virtual gamepads.",
+      "type": "warning"
+    },
+    {
+      "text": "Set var_gpu=no for a software-rendering fallback (Xvfb + llvmpipe) when no compatible iGPU is present.",
+      "type": "info"
+    },
+    {
+      "text": "After install, open the Sunshine Web UI, create an admin login, then pair Moonlight from your TV/tablet using the PIN.",
+      "type": "info"
+    },
+    {
+      "text": "ROMs are NOT included; mount your own collection into /roms (host bind) and generate playlists in RetroArch.",
+      "type": "warning"
+    }
+  ]
+}
