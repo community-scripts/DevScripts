@@ -4,17 +4,17 @@
   "categories": [
     23
   ],
-  "date_created": "2026-12-05",
+  "date_created": "2026-12-29",
   "type": "ct",
   "updateable": true,
   "privileged": false,
   "interface_port": 8080,
-  "documentation": "https://github.com/Cloeille/picsou-finance#readme",
+  "documentation": "https://github.com/Picsou-Finance/picsou-finance#readme",
   "website": "https://picsou.zoeille.fr/",
-  "repository": "https://github.com/Cloeille/picsou-finance",
+  "repository": "https://github.com/Picsou-Finance/picsou-finance",
   "architectures": ["amd64"],
   "platforms": ["pve"],
-  "logo": "https://cdn.jsdelivr.net/gh/Cloeille/picsou-finance@main/frontend/public/favicon.svg",
+  "logo": "https://cdn.jsdelivr.net/gh/Picsou-Finance/picsou-finance@main/frontend/public/favicon.svg",
   "description": "Picsou is a self-hosted personal finance dashboard that brings bank accounts, brokerage, crypto and real estate into one net worth view. It syncs French and European banks, tracks budgets, recurring payments and savings goals, and supports several household members.",
   "install_methods": [
     {
@@ -38,6 +38,10 @@
     {
       "text": "Open http://<IP>:8080 to run the setup wizard, which creates the admin account.",
       "type": "info"
+    },
+    {
+      "text": "Enable Banking sync only works over HTTPS. Put Picsou behind an HTTPS reverse proxy before you run the setup wizard.",
+      "type": "warning"
     },
     {
       "text": "Each bank connector runs as its own service. Disable the ones you don't use with systemctl disable --now picsou-<bank>-auth; updates keep them off.",
