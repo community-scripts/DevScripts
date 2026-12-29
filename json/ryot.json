@@ -36,7 +36,7 @@
   },
   "notes": [
     {
-      "text": "If the host kernel includes Landlock, enable it at boot before installing Ryot. Some Proxmox kernels leave it disabled by default.",
+      "text": "Some Proxmox hosts disable Landlock at boot. Enable it on the host for an extra layer of plugin isolation.",
       "type": "warning"
     },
     {

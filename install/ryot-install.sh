@@ -39,11 +39,10 @@ msg_ok "Installed Ryot dependencies"
 
 CLEAN_INSTALL=1 fetch_and_deploy_gh_release "ryot" "IgnisDa/ryot" "tarball" "${CHECK_UPDATE_RELEASE:-latest}" "/opt/ryot-release" "" "v11."
 
-msg_warn "Testing the Ryot build from commit 0ae1588 before release"
 msg_info "Unpacking the native Ryot release"
 cd /opt/ryot-release || exit 1
 chmod 700 /opt/ryot-release
-$STD skopeo copy --retry-times 3 "docker://ghcr.io/ignisda/ryot:sha-0ae1588" oci:image:ryot
+$STD skopeo copy --retry-times 3 "docker://ghcr.io/ignisda/ryot:v$(<~/.ryot)" oci:image:ryot
 $STD umoci unpack --rootless --image image:ryot bundle
 rootfs=/opt/ryot-release/bundle/rootfs
 payload="$rootfs/home/ryot"
