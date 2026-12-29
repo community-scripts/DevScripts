@@ -36,15 +36,15 @@
   },
   "notes": [
     {
+      "text": "If the host kernel includes Landlock, enable it at boot before installing Ryot. Some Proxmox kernels leave it disabled by default.",
+      "type": "warning"
+    },
+    {
       "text": "Sign up, then set USERS_ALLOW_REGISTRATION=false in /opt/ryot_data/.env and restart ryot to close registration. Use SERVER_ADMIN_ACCESS_TOKEN at /instance-admin to manage accounts.",
       "type": "warning"
     },
     {
-      "text": "Set the TMDB and Twitch keys in /opt/ryot_data/.env for movies, shows and games, then restart ryot.",
-      "type": "info"
-    },
-    {
-      "text": "Behind a reverse proxy or after an IP change, set FRONTEND_URL in /opt/ryot_data/.env to the new address and restart ryot.",
+      "text": "Set your TMDB and Twitch keys in /opt/ryot_data/.env. Behind a reverse proxy or after an IP change, update FRONTEND_URL there and restart ryot.",
       "type": "info"
     }
   ]
