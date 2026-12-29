@@ -1,0 +1,47 @@
+{
+  "name": "VaulTLS",
+  "slug": "vaultls",
+  "categories": [
+    6
+  ],
+  "date_created": "2026-12-29",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 443,
+  "documentation": "https://github.com/7ritn/VaulTLS#readme",
+  "website": "https://github.com/7ritn/VaulTLS",
+  "repository": "https://github.com/7ritn/VaulTLS",
+  "architectures": ["amd64"],
+  "platforms": ["pve"],
+  "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/vaultls.webp",
+  "description": "VaulTLS manages mTLS client and server certificates for a home lab from one web interface. It runs its own TLS and SSH certificate authorities, tracks expiry with mail reminders, publishes CRLs, and can act as an ACME CA for clients like Traefik or acme.sh.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/vaultls.sh",
+      "config_path": "/opt/vaultls_data/.env",
+      "resources": {
+        "cpu": 2,
+        "ram": 3072,
+        "hdd": 6,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "Open https://<IP> and accept the self-signed certificate; the first visit creates the admin account and the root CA.",
+      "type": "info"
+    },
+    {
+      "text": "Until that setup is done, anyone who reaches the page can claim the admin account.",
+      "type": "warning"
+    }
+  ]
+}
