@@ -1,0 +1,57 @@
+{
+  "name": "GitLab Runner",
+  "slug": "gitlab-runner",
+  "categories": [20],
+  "date_created": "2026-12-13",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": null,
+  "documentation": "https://docs.gitlab.com/runner/",
+  "website": "https://docs.gitlab.com/runner/",
+  "repository": "https://gitlab.com/gitlab-org/gitlab-runner",
+  "architectures": ["amd64"],
+  "platforms": ["pve"],
+  "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/gitlab.webp",
+  "description": "GitLab Runner picks up CI/CD jobs from GitLab.com or a self-managed GitLab instance and runs them on your own infrastructure. This container registers a runner with the shell executor, so pipeline jobs run directly inside the LXC.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/gitlab-runner.sh",
+      "config_path": "/etc/gitlab-runner/config.toml",
+      "resources": {
+        "cpu": 2,
+        "ram": 2048,
+        "hdd": 8,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "Create a runner in GitLab under Settings > CI/CD > Runners first; the install asks for its authentication token (glrt-...).",
+      "type": "info"
+    }
+  ],
+  "app_vars": [
+    {
+      "name": "var_gitlab_url",
+      "label": "GitLab Instance URL",
+      "type": "text",
+      "default": "https://gitlab.com"
+    },
+    {
+      "name": "var_gitlab_runner_token",
+      "label": "Runner Authentication Token",
+      "type": "password",
+      "secret": true,
+      "required": true,
+      "help": "The runner authentication token (glrt-...) from Settings > CI/CD > Runners"
+    }
+  ]
+}
