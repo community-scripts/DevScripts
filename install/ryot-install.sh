@@ -74,35 +74,7 @@ $STD systemd-run --quiet --wait --pipe --uid=ryot-backend --working-directory=/h
   /home/ryot/bun run dist/prepare-sandbox-runtime.js
 msg_ok "Installed Ryot"
 
-if [[ $ryot_action == migrate ]]; then
-  msg_info "Migrating Ryot settings"
-  cd /opt/ryot_data || exit 1
-  if [[ ! -f .env.v10 ]]; then
-    install -m 600 .env .env.v10
-  fi
-  sed -E -i '
-    /^(SERVER_BACKEND_HOST|SERVER_BACKEND_PORT|API_URL|SESSION_SECRET)=/d
-    s/^MOVIES_AND_SHOWS_(TMDB_ACCESS_TOKEN|TVDB_API_KEY)=/RYOT_PLUGIN__RYOT__MEDIA__\1=/
-    s/^ANIME_AND_MANGA_MAL_CLIENT_ID=/RYOT_PLUGIN__RYOT__MEDIA__MAL_CLIENT_ID=/
-    s/^BOOKS_(GOOGLE_BOOKS_API_KEY|HARDCOVER_API_KEY)=/RYOT_PLUGIN__RYOT__MEDIA__\1=/
-    s/^COMIC_BOOK_(METRON_USERNAME|METRON_PASSWORD)=/RYOT_PLUGIN__RYOT__MEDIA__\1=/
-    s/^MUSIC_(SPOTIFY_CLIENT_ID|SPOTIFY_CLIENT_SECRET)=/RYOT_PLUGIN__RYOT__MEDIA__\1=/
-    s/^VIDEO_GAMES_(TWITCH_CLIENT_ID|TWITCH_CLIENT_SECRET|GIANT_BOMB_API_KEY)=/RYOT_PLUGIN__RYOT__MEDIA__\1=/
-    s/^PODCASTS_LISTENNOTES_API_TOKEN=/RYOT_PLUGIN__RYOT__MEDIA__LISTENNOTES_API_KEY=/
-    s/^SERVER_IMPORTER_TRAKT_CLIENT_ID=/RYOT_PLUGIN__RYOT__MEDIA__TRAKT_CLIENT_ID=/
-    s/^SERVER_PROGRESS_UPDATE_THRESHOLD=/RYOT_PLUGIN__RYOT__MEDIA__PROGRESS_UPDATE_THRESHOLD_HOURS=/
-  ' .env
-  msg_ok "Migrated Ryot settings"
-  msg_info "Stopping Ryot v10"
-  systemctl disable -q --now ryot-frontend ryot-backend
-  rm -f /etc/nginx/sites-enabled/ryot
-  if systemctl is-active --quiet nginx; then
-    systemctl reload nginx
-  fi
-  msg_ok "Stopped Ryot v10"
-fi
-
-if [[ $ryot_action != update ]]; then
+if [[ $ryot_action == install ]]; then
   msg_info "Creating the Ryot service"
   cat <<EOF >/etc/systemd/system/ryot.service
 [Unit]
@@ -117,11 +89,13 @@ EnvironmentFile=/opt/ryot_data/.env
 Environment=NODE_ENV=production NODE_PATH=/home/ryot/node_modules
 ExecStartPre=+/usr/bin/install -d -m 0700 /run/ryot-sandboxd
 ExecStart=/home/ryot/bun --aot-program-file dist/main.aot
+Restart=on-failure
 RestartSec=5
 
 [Install]
 WantedBy=multi-user.target
 EOF
+  systemctl daemon-reload
   msg_ok "Created the Ryot service"
 fi
 
@@ -136,18 +110,9 @@ until curl -fs --max-time 5 http://127.0.0.1:8000/api/system/health | jq -e '.st
 done
 msg_ok "Ryot is ready"
 
-if [[ $ryot_action != update ]]; then
-  if [[ $ryot_action == migrate ]]; then
-    rm -f /etc/systemd/system/ryot-{backend,frontend}.service
-  fi
-  sed -i '/^RestartSec=/i Restart=on-failure' /etc/systemd/system/ryot.service
-  systemctl daemon-reload
+if [[ $ryot_action == install ]]; then
   systemctl enable -q ryot
-fi
 
-if [[ $ryot_action == migrate ]]; then
-  msg_warn "Open /instance-admin with SERVER_ADMIN_ACCESS_TOKEN to review the migration and generate password reset links."
-elif [[ $ryot_action == install ]]; then
   motd_ssh
   customize
   cleanup_lxc

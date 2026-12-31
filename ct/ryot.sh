@@ -25,36 +25,26 @@ catch_errors
 
 function update_script() {
   header_info
+  if [[ -f /etc/systemd/system/ryot-backend.service || -f /etc/systemd/system/ryot-frontend.service ]]; then
+    msg_error "Ryot v10 requires a manual upgrade. Follow https://docs.ryot.io/self-hosting/upgrading.html#upgrade-from-v10-to-v11"
+    exit 1
+  fi
+  if [[ ! -f /etc/systemd/system/ryot.service || ! -f /opt/ryot_data/.env ]]; then
+    msg_error "No Ryot v11 installation found"
+    exit 1
+  fi
+
   check_container_storage
   check_container_resources
+  check_for_gh_release "ryot" "IgnisDa/ryot" "" "" "v11." || {
+    local status=$?
+    [[ $status == 1 ]] && exit 0
+    exit "$status"
+  }
 
-  if [[ ! -f /opt/ryot_data/.env ]]; then
-    msg_error "No Ryot configuration found in /opt/ryot_data"
-    exit 1
-  fi
-
-  local ryot_action=update installer
-  if [[ -f /etc/systemd/system/ryot-backend.service ]]; then
-    msg_warn "Ryot v11 converts the database and moves S3 files. Apply all v10 migrations, finish imports and check your provider keys first."
-    msg_warn "https://docs.ryot.io/self-hosting/upgrading.html#upgrade-from-v10-to-v11"
-    if ! prompt_confirm "Have you backed up the v10 database and any S3 files and are you ready to migrate Ryot to v11?" "n"; then
-      msg_warn "Ryot upgrade cancelled"
-      exit 0
-    fi
-    ryot_action=migrate
-  elif [[ ! -f /etc/systemd/system/ryot.service ]]; then
-    msg_error "No Ryot installation found"
-    exit 1
-  else
-    check_for_gh_release "ryot" "IgnisDa/ryot" "" "" "v11." || {
-      local status=$?
-      [[ $status == 1 ]] && exit 0
-      exit "$status"
-    }
-  fi
-
+  local installer
   installer="$(_cs_fetch_text "install/ryot-install.sh")"
-  source /dev/stdin "$ryot_action" <<<"$installer"
+  source /dev/stdin update <<<"$installer"
   msg_ok "Ryot updated successfully!"
   exit
 }
