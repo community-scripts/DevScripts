@@ -1,0 +1,53 @@
+{
+  "name": "Klavidor Server",
+  "slug": "klavidor-server",
+  "categories": [
+    6
+  ],
+  "date_created": "2026-12-29",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 443,
+  "documentation": "https://github.com/Arsslensoft/Klavidor-Server/blob/main/docs/self-hosting.md",
+  "website": "https://github.com/Arsslensoft/Klavidor-Server",
+  "repository": "https://github.com/Arsslensoft/Klavidor-Server",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "platforms": [
+    "pve",
+    "incus"
+  ],
+  "logo": "https://raw.githubusercontent.com/Arsslensoft/Klavidor-Server/main/.github/assets/kemlock-icon.svg",
+  "description": "Klavidor Server is a self-hosted, end-to-end encrypted server for the Klavidor password manager and authenticator. It syncs logins, one-time codes, passkeys and files between the mobile app, the browser extension and its built-in web vault, and shares them with family or a team.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/klavidor-server.sh",
+      "config_path": "/opt/klavidor-server/.env",
+      "resources": {
+        "cpu": 1,
+        "ram": 512,
+        "hdd": 4,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "The setup page asks for a one-time code. Read it in the container: `journalctl -u klavidor-server | grep -i 'setup code'`",
+      "type": "info"
+    },
+    {
+      "text": "The certificate is self-signed. For the mobile app, use a domain with a trusted certificate and set `KEMLOCK_DOMAIN` in `/opt/klavidor-server/.env` to that address.",
+      "type": "warning"
+    }
+  ]
+}
