@@ -1,0 +1,51 @@
+{
+  "name": "Xum",
+  "slug": "xum",
+  "categories": [
+    20
+  ],
+  "date_created": "2026-12-28",
+  "type": "ct",
+  "platforms": ["pve"],
+  "architectures": ["amd64"],
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 3000,
+  "documentation": "https://github.com/coder/xum",
+  "website": "https://github.com/coder/xum",
+  "repository": "https://github.com/coder/xum",
+  "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/coder.webp",
+  "description": "Xum (formerly Mux) is a desktop and browser app by Coder for running and supervising parallel AI coding agents, each in an isolated workspace. This script runs the Xum server from the official AppImage so the web UI is reachable over your network.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/xum.sh",
+      "config_path": "/root/xum.creds",
+      "resources": {
+        "cpu": 2,
+        "ram": 2048,
+        "hdd": 8,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "The AppImage needs FUSE and an X display. The container is created with /dev/fuse enabled and the service runs under Xvfb, so do not disable FUSE in the container features.",
+      "type": "info"
+    },
+    {
+      "text": "The server auth token is stored in `/root/xum.creds` (XUM_SERVER_AUTH_TOKEN). Enter it in the web UI at http://<IP>:3000. Put a TLS reverse proxy in front before exposing it beyond your LAN.",
+      "type": "info"
+    },
+    {
+      "text": "Xum data lives in `/root/.xum` and is kept across updates.",
+      "type": "info"
+    }
+  ]
+}
