@@ -7,7 +7,7 @@
   "date_created": "2026-10-07",
   "type": "ct",
   "platforms": ["pve"],
-  "architectures": ["amd64"],
+  "architectures": ["amd64", "arm64"],
   "updateable": true,
   "privileged": false,
   "interface_port": 8000,
@@ -36,15 +36,15 @@
   },
   "notes": [
     {
-      "text": "There is no default login: the first account you register becomes the admin. Registration stays open, so set USERS_ALLOW_REGISTRATION=false in /opt/ryot_data/.env afterwards and restart ryot-backend.",
+      "text": "Some Proxmox hosts disable Landlock at boot. Enable it on the host for an extra layer of plugin isolation.",
       "type": "warning"
     },
     {
-      "text": "Movies and shows need MOVIES_AND_SHOWS_TMDB_ACCESS_TOKEN, video games need the two VIDEO_GAMES_TWITCH_* keys. Add them to /opt/ryot_data/.env and restart ryot-backend.",
-      "type": "info"
+      "text": "Sign up, then set USERS_ALLOW_REGISTRATION=false in /opt/ryot_data/.env and restart ryot to close registration. Use SERVER_ADMIN_ACCESS_TOKEN at /instance-admin to manage accounts.",
+      "type": "warning"
     },
     {
-      "text": "Behind a reverse proxy or after an IP change, set FRONTEND_URL in /opt/ryot_data/.env to the new address and restart ryot-backend.",
+      "text": "Set your TMDB and Twitch keys in /opt/ryot_data/.env. Behind a reverse proxy or after an IP change, update FRONTEND_URL there and restart ryot.",
       "type": "info"
     }
   ]

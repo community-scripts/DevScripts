@@ -14,7 +14,7 @@ var_ram="${var_ram:-4096}"
 var_disk="${var_disk:-10}"
 var_os="${var_os:-debian}"
 var_version="${var_version:-13}"
-#var_arm64="${var_arm64:-yes}" # built from source, upstream ships arm64 images of the same build, but not yet run on arm64
+var_arm64="${var_arm64:-yes}"
 var_unprivileged="${var_unprivileged:-1}"
 var_testurl="${var_testurl:-https://github.com/community-scripts/DevScripts/issues/2406}"
 
@@ -25,41 +25,27 @@ catch_errors
 
 function update_script() {
   header_info
+  if [[ -f /etc/systemd/system/ryot-backend.service || -f /etc/systemd/system/ryot-frontend.service ]]; then
+    msg_error "Ryot v10 requires a manual upgrade. Follow https://docs.ryot.io/self-hosting/upgrading.html#upgrade-from-v10-to-v11"
+    exit 1
+  fi
+  if [[ ! -f /etc/systemd/system/ryot.service || ! -f /opt/ryot_data/.env ]]; then
+    msg_error "No Ryot v11 installation found"
+    exit 1
+  fi
+
   check_container_storage
   check_container_resources
+  check_for_gh_release "ryot" "IgnisDa/ryot" "" "" "v11." || {
+    local status=$?
+    [[ $status == 1 ]] && exit 0
+    exit "$status"
+  }
 
-  if [[ ! -d /opt/ryot ]]; then
-    msg_error "No ${APP} Installation Found!"
-    exit
-  fi
-
-  if check_for_gh_release "ryot" "IgnisDa/ryot"; then
-    msg_info "Stopping Ryot"
-    systemctl stop ryot-frontend ryot-backend
-    msg_ok "Stopped Ryot"
-
-    NODE_VERSION="24" NODE_MODULE="yarn" setup_nodejs
-    CLEAN_INSTALL=1 fetch_and_deploy_gh_release "ryot" "IgnisDa/ryot" "tarball"
-    RUST_TOOLCHAIN="$(sed -n 's/^channel = "\(.*\)"/\1/p' /opt/ryot/rust-toolchain.toml)" RUST_PROFILE="minimal" setup_rust
-
-    msg_info "Building Ryot (Patience)"
-    cd /opt/ryot
-    $STD yarn workspaces focus @ryot/root @ryot/frontend @ryot/transactional
-    $STD yarn workspace @ryot/transactional build
-    $STD yarn workspace @ryot/transactional copy-templates
-    APP_VERSION="v$(cat ~/.ryot)" UNKEY_ROOT_KEY="" CARGO_PROFILE_RELEASE_LTO=false CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 \
-      $STD cargo build --locked --release --bin backend
-    mv /opt/ryot/target/release/backend /opt/ryot/backend
-    $STD yarn workspace @ryot/frontend build
-    $STD yarn workspaces focus @ryot/frontend --production
-    rm -rf /opt/ryot/target ~/.cargo/registry ~/.cargo/git ~/.yarn/berry
-    msg_ok "Built Ryot"
-
-    msg_info "Starting Ryot"
-    systemctl start ryot-backend ryot-frontend
-    msg_ok "Started Ryot"
-    msg_ok "Updated successfully!"
-  fi
+  local installer
+  installer="$(_cs_fetch_text "install/ryot-install.sh")"
+  source /dev/stdin update <<<"$installer"
+  msg_ok "Ryot updated successfully!"
   exit
 }
 
