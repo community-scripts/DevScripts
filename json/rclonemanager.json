@@ -1,0 +1,36 @@
+{
+  "name": "RClone Manager",
+  "slug": "rclonemanager",
+  "categories": [11],
+  "date_created": "2026-12-18",
+  "type": "ct",
+  "platforms": ["pve"],
+  "architectures": ["amd64"],
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 8080,
+  "documentation": "https://hakanismail.info/zarestia/rclone-manager/docs/installation-server",
+  "website": "https://hakanismail.info/zarestia/rclone-manager/",
+  "repository": "https://github.com/Zarestia-Dev/rclone-manager",
+  "logo": "https://avatars.githubusercontent.com/Zarestia-Dev",
+  "description": "The native Zarestia web interface for managing Rclone remotes, browsing files and scheduling transfers, including bidirectional sync.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/rclonemanager.sh",
+      "config_path": "/etc/default/rclone-manager",
+      "resources": { "cpu": 2, "ram": 1024, "hdd": 6, "os": "Debian", "version": "13" }
+    }
+  ],
+  "default_credentials": { "username": "admin", "password": null },
+  "notes": [
+    {
+      "text": "Open HTTPS on port 8080, verify the self-signed certificate, and read the generated password from `/etc/default/rclone-manager` as root inside the container. Back up this file alongside the application data to retain access to encrypted credentials.",
+      "type": "info"
+    },
+    {
+      "text": "No host paths or FUSE devices are exposed by default. Local writable storage outside `/opt/rclone-manager_data` requires a scoped bind mount and a matching systemd ReadWritePaths override.",
+      "type": "warning"
+    }
+  ]
+}
